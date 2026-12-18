@@ -498,18 +498,6 @@
   .modal-close:hover{background:rgba(0,0,0,.08);}
   .modal-close:active{transform:scale(.96);}
 
-  .dev-detail-btn{
-    display:inline-flex;align-items:center;gap:4px;
-    height:26px;padding:0 12px;border-radius:999px;
-    border:1px solid rgba(58,107,255,.2);
-    background:rgba(58,107,255,.08);
-    color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.5px;
-    cursor:pointer;font-family:inherit;
-    transition:background .18s ease,transform .18s ease;
-  }
-  .dev-detail-btn:hover{background:rgba(58,107,255,.14);}
-  .dev-detail-btn:active{transform:scale(.95);}
-
   .dev-card{text-align:center;padding:30px 24px 24px;overflow:visible;position:relative;}
   .dev-card::before{
     content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);
@@ -552,40 +540,6 @@
   }
   .dev-sig::before{content:"“";font-size:20px;color:rgba(100,130,240,.4);margin-right:2px;vertical-align:-4px;font-weight:800;}
   .dev-sig::after{content:"”";font-size:20px;color:rgba(100,130,240,.4);margin-left:2px;vertical-align:-4px;font-weight:800;}
-
-  .form-field{margin-bottom:16px;}
-  .form-field label{display:block;font-size:12px;font-weight:600;color:var(--text-sub);margin-bottom:8px;letter-spacing:.5px;}
-  .form-field input{
-    width:100%;height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(0,0,0,.08);
-    background:rgba(0,0,0,.03);font-size:15px;font-weight:500;color:var(--text-main);
-    outline:none;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
-    -webkit-appearance:none;font-family:inherit;
-  }
-  .form-field input::placeholder{color:var(--text-weak);font-weight:400;}
-  .form-field input:focus{background:#fff;border-color:rgba(58,107,255,.5);box-shadow:0 0 0 4px rgba(58,107,255,.1);}
-  .form-actions{display:flex;gap:10px;margin-top:6px;}
-  .form-actions button{
-    flex:1;height:46px;border-radius:999px;border:1px solid transparent;
-    font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;
-    transition:transform .18s ease,background .22s ease;font-family:inherit;
-  }
-  .form-actions button:active{transform:scale(.96);}
-  .btn-cancel{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:var(--text-main);}
-  .btn-cancel:hover{background:rgba(0,0,0,.09);}
-  .btn-confirm{
-    background:linear-gradient(135deg,#6a9bff,#a06bff);color:#fff;
-    box-shadow:0 6px 18px rgba(90,110,240,.35),inset 0 1px 0 rgba(255,255,255,.4);
-  }
-  .btn-confirm:hover{filter:brightness(1.05);}
-  .btn-unbind{
-    width:100%;height:40px;margin-top:12px;border-radius:999px;
-    border:1px solid rgba(220,60,60,.2);background:rgba(220,60,60,.06);
-    color:#c73a3a;font-size:13px;font-weight:600;letter-spacing:.5px;
-    cursor:pointer;font-family:inherit;transition:background .2s ease;display:none;
-  }
-  .btn-unbind:hover{background:rgba(220,60,60,.12);}
-  .btn-unbind.show{display:block;}
-  .bind-tip{font-size:11px;color:var(--text-weak);line-height:1.6;text-align:center;margin-top:14px;letter-spacing:.2px;}
 
   .toast{
     position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(12px);
@@ -681,7 +635,6 @@
   .h-zodiac{font-size:9px;color:var(--text-weak);font-weight:600;line-height:1;letter-spacing:.3px;}
   .h-divider{color:rgba(200,150,0,.5);font-weight:700;margin:0 2px;font-size:16px;align-self:flex-start;margin-top:6px;}
 
-  /* ===== 特码遗漏面板 ===== */
   .miss-tabs{
     display:flex;gap:4px;padding:10px 18px 12px;
     background:rgba(255,255,255,.4);
@@ -690,11 +643,11 @@
   }
   .miss-tabs::-webkit-scrollbar{display:none;}
   .miss-tab{
-    flex:1;min-width:70px;height:38px;padding:0 12px;
+    flex:1;min-width:60px;height:38px;padding:0 10px;
     border:1px solid rgba(0,0,0,.06);
     background:rgba(255,255,255,.6);
     border-radius:999px;color:var(--text-sub);
-    font-size:13px;font-weight:600;letter-spacing:.3px;
+    font-size:12.5px;font-weight:600;letter-spacing:.3px;
     cursor:pointer;outline:none;
     transition:all .22s ease;white-space:nowrap;font-family:inherit;
   }
@@ -766,7 +719,6 @@
   .miss-legend .dot.cool{background:rgba(90,130,230,.5);}
   .miss-legend .dot.cold{background:rgba(230,120,60,.55);}
 
-  /* 回测面板 */
   .bt-full-list{padding:12px 16px 24px;display:flex;flex-direction:column;gap:8px;}
   .bt-full-note{
     padding:10px 12px;border-radius:12px;
@@ -817,7 +769,6 @@
   .bt-full-dot.ok{background:#22c55e;}
   .bt-full-dot.fail{background:rgba(239,68,68,.65);}
 
-  /* 规则详情 */
   .rule-summary{
     display: grid;grid-template-columns:repeat(5,1fr);
     gap:6px;padding:12px 16px 0;
@@ -883,7 +834,6 @@
   .rule-detail-item .d-result.ok{background:rgba(34,197,94,.18);color:#0a7a48;}
   .rule-detail-item .d-result.fail{background:rgba(239,68,68,.18);color:#b81c1c;}
 
-  /* ===== 挑码助手（全屏 + 扁平直角风格） ===== */
   #helperSheet .helper-panel{
     display:flex;flex-direction:column;
     height:100vh;height:100dvh;
@@ -899,8 +849,6 @@
     overflow:hidden;
     padding:0;
   }
-
-  /* 顶部结果展示框（固定不动，仅内部号码过多时自身滚动） */
   .result-box {
     border: 1px solid #2a4d7c;
     background: #fff;
@@ -917,11 +865,8 @@
   }
   .result-box::-webkit-scrollbar{width:4px;}
   .result-box::-webkit-scrollbar-thumb{background:rgba(90,110,160,.2);border-radius:4px;}
-  /* 未选择任何条件时，隐藏整个号码显示区域（含复制/清空按钮） */
   .helper-body.is-empty .result-box,
   .helper-body.is-empty .result-actions{display:none;}
-
-  /* 下方筛选选项区：唯一可滚动区域 */
   #helperGroups{
     flex:1;min-height:0;
     overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -949,8 +894,6 @@
   .helper-num.red { background: #e02b2b; }
   .helper-num.blue { background: #2563eb; }
   .helper-num.green { background: #16a34a; }
-
-  /* 操作按钮 */
   .result-actions {
     display: flex;
     justify-content: flex-end;
@@ -972,8 +915,6 @@
     justify-content: center;
   }
   .btn-small:active { background: #eef4ff; }
-
-  /* 筛选选项列表 */
   .helper-block {
     margin-bottom: 16px;
     border-bottom: 1px solid #e2e8f0;
@@ -1006,12 +947,6 @@
     background: #2a4d7c;
     color: #fff;
   }
-  .filter-btn.big-btn {
-    flex: 1;
-    min-width: 45%;
-  }
-
-  /* 底部固定操作栏 */
   .helper-actions{
     padding:12px 16px calc(20px + env(safe-area-inset-bottom, 0px));
     border-top:1px solid rgba(0,0,0,.06);
@@ -1041,7 +976,6 @@
   .helper-btn.gen:hover{filter:brightness(1.05);}
   .helper-btn svg{width:14px;height:14px;}
 
-  /* 图片预览 */
   .image-modal-card{
     width:min(560px,94vw);
     padding:20px;
@@ -1082,6 +1016,13 @@
     font-family:inherit;
   }
   .image-actions button:active{transform:scale(.96);}
+  .btn-cancel{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.08);color:var(--text-main);}
+  .btn-cancel:hover{background:rgba(0,0,0,.09);}
+  .btn-confirm{
+    background:linear-gradient(135deg,#6a9bff,#a06bff);color:#fff;
+    box-shadow:0 6px 18px rgba(90,110,240,.35),inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .btn-confirm:hover{filter:brightness(1.05);}
 
   @media (max-width:400px){
     .glass-card{padding:14px 16px;border-radius:28px;}
@@ -1100,7 +1041,7 @@
     .bt-dot{width:5px;height:5px;}
     .rule-summary{grid-template-columns:repeat(3,1fr);}
     .rule-detail-item .d-time{display:none;}
-    .miss-tab{min-width:60px;font-size:12px;}
+    .miss-tab{min-width:56px;font-size:11.5px;padding:0 8px;}
     .miss-cell .c-val{font-size:16px;}
     .helper-btn{font-size:12px;height:42px;}
     .filter-btn{font-size:13px;padding:0 10px;}
@@ -1108,7 +1049,6 @@
 
   .hidden{display:none !important;}
 
-  /* ===== 平特推测 ===== */
   .pt-card{
     position:relative;border-radius:26px;padding:18px;
     background:var(--card-bg);
@@ -1197,17 +1137,12 @@
     font-size:17px;font-weight:800;
     background:rgba(58,107,255,.1);color:#3a6bff;
   }
-  .pt-pill.sm{min-width:32px;height:32px;font-size:13px;padding:0 9px;}
-  .pt-pill.hit{background:rgba(24,168,102,.14);color:#18a866;}
   .pt-badge{
     display:inline-block;padding:3px 9px;border-radius:999px;
     font-size:11px;font-weight:800;letter-spacing:.3px;
   }
   .b-green{background:rgba(24,168,102,.13);color:#18a866;}
   .b-red{background:rgba(224,74,58,.12);color:#e04a3a;}
-  .b-orange{background:rgba(224,138,0,.14);color:#e08a00;}
-  .b-blue{background:rgba(58,107,255,.11);color:#3a6bff;}
-  .b-gray{background:rgba(118,128,168,.14);color:var(--text-sub);}
   .pt-item{padding:12px 2px;border-bottom:.5px solid rgba(90,110,160,.12);}
   .pt-item:last-child{border-bottom:0;}
   .pt-ihead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
@@ -1216,6 +1151,95 @@
   .pt-line b{color:var(--text-main);font-weight:700;}
   .pt-legend{font-size:11px;color:var(--text-weak);line-height:1.7;margin-top:10px;letter-spacing:.2px;}
   .pt-foot{text-align:center;font-size:11px;color:var(--text-weak);padding:6px 10px 18px;letter-spacing:.3px;}
+
+  .miss-cell .c-detail{
+    margin-top:4px;font-size:9.5px;font-weight:600;
+    padding:2px 8px;border-radius:999px;
+    border:1px solid rgba(58,107,255,.25);
+    background:rgba(58,107,255,.08);color:#3555b0;
+    cursor:pointer;font-family:inherit;letter-spacing:.3px;
+    transition:background .18s ease;
+  }
+  .miss-cell .c-detail:hover{background:rgba(58,107,255,.16);}
+  .miss-cell .c-detail:active{transform:scale(.95);}
+
+  /* 特码格 / 重遗漏格 的详情按钮（紧凑） */
+  .smiss-cell .c-detail,
+  .repeat-cell .c-detail{
+    margin-top:3px;font-size:8.5px;font-weight:600;
+    padding:1px 6px;border-radius:999px;
+    border:1px solid rgba(58,107,255,.25);
+    background:rgba(58,107,255,.08);color:#3555b0;
+    cursor:pointer;font-family:inherit;letter-spacing:0;
+    transition:background .18s ease;line-height:1.4;
+  }
+  .smiss-cell .c-detail:hover,
+  .repeat-cell .c-detail:hover{background:rgba(58,107,255,.16);}
+  .smiss-cell .c-detail:active,
+  .repeat-cell .c-detail:active{transform:scale(.95);}
+
+  .zmiss-summary{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+    padding:14px 16px;border-bottom:1px solid rgba(0,0,0,.06);
+    flex-shrink:0;
+  }
+  .zmiss-summary .zs-box{
+    padding:8px 4px;border-radius:10px;text-align:center;
+    background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.04);
+  }
+  .zmiss-summary .zs-box .k{font-size:9.5px;color:var(--text-weak);}
+  .zmiss-summary .zs-box .v{font-size:15px;font-weight:900;color:var(--text-main);font-variant-numeric:tabular-nums;}
+  .zmiss-summary .zs-box .v.gold{color:var(--gold);}
+  .zmiss-summary .zs-box .v.red{color:#c73a3a;}
+  .zmiss-item{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.04);
+    font-size:12.5px;
+  }
+  .zmiss-item .z-issue{font-weight:700;color:var(--text-main);min-width:62px;font-variant-numeric:tabular-nums;font-size:11.5px;}
+  .zmiss-item .z-miss{color:var(--text-weak);font-size:11px;min-width:78px;}
+  .zmiss-item .z-miss b{color:#b87400;font-size:13px;}
+  .zmiss-item .z-badge{margin-left:auto;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+  .zmiss-item .z-badge.max{background:rgba(224,74,58,.14);color:#c73a3a;}
+  .zmiss-item .z-badge.cur{background:rgba(58,107,255,.12);color:#3a6bff;}
+
+  .smiss-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:14px 16px;}
+  .smiss-cell{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:6px 2px;border-radius:10px;
+    background:rgba(0,0,0,.03);border:1px solid transparent;
+  }
+  .smiss-cell .sn{
+    width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;color:#fff;
+  }
+  .smiss-cell .sn.red{background:radial-gradient(circle at 30% 25%,#ff8a8a 0%,#e02b2b 55%,#940000 100%);}
+  .smiss-cell .sn.blue{background:radial-gradient(circle at 30% 25%,#8fb8ff 0%,#2563eb 55%,#0a2e8a 100%);}
+  .smiss-cell .sn.green{background:radial-gradient(circle at 30% 25%,#8af0b0 0%,#16a34a 55%,#064a20 100%);}
+  .smiss-cell .sm{font-size:11px;font-weight:800;color:var(--text-main);font-variant-numeric:tabular-nums;}
+  .smiss-cell .sm small{font-size:8.5px;color:var(--text-weak);font-weight:500;}
+  .smiss-cell.hot{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);}
+  .smiss-cell.hot .sm{color:#0a7a48;}
+  .smiss-cell.cold{background:rgba(230,120,60,.1);border-color:rgba(230,120,60,.25);}
+  .smiss-cell.cold .sm{color:#a84a10;}
+
+  .repeat-grid{display:grid;gap:8px;}
+  .repeat-grid.cols-12{grid-template-columns:repeat(6,1fr);}
+  .repeat-grid.cols-10{grid-template-columns:repeat(5,1fr);}
+  .repeat-grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .repeat-cell{
+    padding:10px 6px;border-radius:14px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    background:rgba(0,0,0,.03);border:1px solid transparent;
+  }
+  .repeat-cell .rc-name{font-size:12px;font-weight:700;color:var(--text-main);}
+  .repeat-cell .rc-val{font-size:17px;font-weight:900;color:var(--text-main);font-variant-numeric:tabular-nums;line-height:1;}
+  .repeat-cell .rc-unit{font-size:9px;color:var(--text-weak);}
+  .repeat-cell.hot{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.35);}
+  .repeat-cell.hot .rc-val{color:#0a7a48;}
+  .repeat-cell.cold{background:rgba(230,120,60,.1);border-color:rgba(230,120,60,.28);}
+  .repeat-cell.cold .rc-val{color:#a84a10;}
 </style>
 </head>
 <body>
@@ -1253,6 +1277,7 @@
         <button class="kill-tab active" data-tab="zodiac">杀肖</button>
         <button class="kill-tab" data-tab="head">杀头</button>
         <button class="kill-tab" data-tab="tail">杀尾</button>
+        <button class="kill-tab" data-tab="wave">杀波</button>
       </div>
       <div id="killSummaryBody">
         <div class="ms-loading"><span class="mini-spin"></span>计算中…</div>
@@ -1364,6 +1389,7 @@
       </div>
     </div>
   </section>
+
   <section class="pane" data-pane="pingte">
     <div class="pt-card">
       <div class="pt-head">
@@ -1465,6 +1491,8 @@
       <button class="miss-tab" data-tab="wave">波色</button>
       <button class="miss-tab" data-tab="head">头数</button>
       <button class="miss-tab" data-tab="tail">尾数</button>
+      <button class="miss-tab" data-tab="repeat">重遗漏</button>
+      <button class="miss-tab" data-tab="special">特码</button>
     </div>
     <div class="history-body" id="missSheetBody">
       <div class="state-box"><div class="spinner"></div><span>计算中…</span></div>
@@ -1476,7 +1504,7 @@
   <div class="history-panel">
     <div class="history-header">
       <div class="history-title">
-        杀肖回测
+        <span id="backtestTitle">杀肖回测</span>
         <span class="panel-sub" id="backtestSub">统计中…</span>
       </div>
       <button class="history-close" id="backtestClose">×</button>
@@ -1509,7 +1537,22 @@
   </div>
 </div>
 
-<!-- 挑码助手（重构版） -->
+<div class="history-sheet" id="zodiacDetailSheet">
+  <div class="history-panel">
+    <div class="history-header">
+      <div class="history-title">
+        <span id="zodiacDetailTitle">遗漏详情</span>
+        <span class="panel-sub" id="zodiacDetailSub">—</span>
+      </div>
+      <button class="history-close" id="zodiacDetailClose">×</button>
+    </div>
+    <div class="zmiss-summary" id="zodiacDetailSummary"></div>
+    <div class="history-body" id="zodiacDetailBody">
+      <div class="state-box"><div class="spinner"></div><span>加载中…</span></div>
+    </div>
+  </div>
+</div>
+
 <div class="history-sheet" id="helperSheet">
   <div class="history-panel helper-panel">
     <div class="history-header">
@@ -1521,21 +1564,16 @@
     </div>
 
     <div class="helper-body" id="helperBody">
-      <!-- 结果框 -->
       <div class="result-box" id="helperResultBox">
         <div class="result-empty">请选择条件</div>
       </div>
-      <!-- 操作按钮 -->
       <div class="result-actions">
         <button class="btn-small" id="helperCopyBtn">复製</button>
         <button class="btn-small" id="helperClearBtn">清空</button>
       </div>
-
-      <!-- 筛选列表 -->
       <div id="helperGroups"></div>
     </div>
 
-    <!-- 底部生成图按钮 -->
     <div class="helper-actions">
       <button class="helper-btn gen" id="helperGenBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1606,8 +1644,6 @@
 const LIUHE_API      = 'https://macaumarksix.com/api/macaujc2.com';
 const LIUHE_HISTORY  = 'https://history.macaumarksix.com/history/macaujc2/y';
 const MIN_YEAR       = 2020;
-const MISS_TARGET    = 100;
-const KILL_TOP_N     = 3;
 const FETCH_TIMEOUT  = 6000;
 const HISTORY_YEARS_BACK = 3;
 const HISTORY_CACHE_MAX  = 1000;
@@ -1615,13 +1651,13 @@ const HISTORY_CACHE_MAX  = 1000;
 const HISTORY_CACHE_KEY = 'liuhe_history_cache_v5';
 const HISTORY_CACHE_TTL = 30 * 60 * 1000;
 
-const STORAGE_KEY = 'liuhe_user_v1';
 const DEFAULT_NICK = '开奖用户';
 const DEFAULT_UID  = '8866120';
 const DEV_QQ       = '3890282057';
 
 const WAVE_CLASS = { red: 'red', blue: 'blue', green: 'green' };
 const WAVE_LABEL = { red: '红波', blue: '蓝波', green: '绿波' };
+const WAVE_CN = { red: '红波', blue: '蓝波', green: '绿波' };
 
 const ZODIAC_INDEX = {
   '鼠':0,'牛':1,'虎':2,'兔':3,'龍':4,'龙':4,'蛇':5,
@@ -1631,7 +1667,6 @@ const ZODIAC_BY_INDEX = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','
 const ZODIAC_SIMP  = { '龍':'龙','馬':'马','雞':'鸡','豬':'猪' };
 const ZODIAC_ORDER = ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
 
-/* ===== 挑码助手基础数据 ===== */
 const ZODIAC_NUMBERS = {
   '鼠': [7, 19, 31, 43], '牛': [6, 18, 30, 42], '虎': [5, 17, 29, 41], '兔': [4, 16, 28, 40],
   '龍': [3, 15, 27, 39], '蛇': [2, 14, 26, 38], '馬': [1, 13, 25, 37, 49], '羊': [12, 24, 36, 48],
@@ -1650,46 +1685,47 @@ Object.keys(ZODIAC_NUMBERS).forEach(z => ZODIAC_NUMBERS[z].forEach(n => NUM_TO_Z
 const NUM_TO_WAVE = {};
 Object.keys(WAVE_NUMBERS).forEach(w => WAVE_NUMBERS[w].forEach(n => NUM_TO_WAVE[n] = w));
 
-const WUXING_MAP = {
-  '金': [1, 2, 9, 10, 23, 24, 31, 32, 39, 40],
-  '木': [5, 6, 13, 14, 21, 22, 35, 36, 43, 44],
-  '水': [11, 12, 19, 20, 27, 28, 41, 42, 49],
-  '火': [7, 8, 15, 16, 29, 30, 37, 38, 45, 46],
-  '土': [3, 4, 17, 18, 25, 26, 33, 34, 47, 48]
-};
-
 const HELPER_GROUPS = [
   { name: '生肖', items: ['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'] },
   { name: '头数', items: ['0头','1头','2头','3头','4头'] },
   { name: '尾数', items: ['0尾','1尾','2尾','3尾','4尾','5尾','6尾','7尾','8尾','9尾'] },
-  { name: '波色', items: ['紅波','藍波','綠波'] }
+  { name: '波色', items: ['紅波','藍波','綠波'] },
+  { name: '波色组合', items: ['红小单','红小双','红大单','红大双','蓝小单','蓝小双','蓝大单','蓝大双','绿小单','绿小双','绿大单','绿大双'] }
 ];
 
-const POULTRY = ['牛','馬','羊','雞','狗','豬'];
-const WILD = ['兔','虎','鼠','猴','蛇','龍'];
-const LIUHE_PAIRS = [['牛','鼠'], ['豬','虎'], ['狗','兔'], ['龍','雞'], ['猴','蛇'], ['馬','羊']];
-const LIUCHONG_PAIRS = [['馬','鼠'], ['牛','羊'], ['猴','虎'], ['兔','雞'], ['龍','狗'], ['豬','蛇']];
+const WAVE_COMBO_ORDER = [
+  '红小单','红小双','红大单','红大双',
+  '蓝小单','蓝小双','蓝大单','蓝大双',
+  '绿小单','绿小双','绿大单','绿大双'
+];
+const WAVE_COLOR_CHAR = { red:'红', blue:'蓝', green:'绿' };
 
 function pad2(n) { return String(n).padStart(2, '0'); }
+
+function numToWaveCombo(n) {
+  if (n < 1 || n > 49) return null;
+  const w = NUM_TO_WAVE[n];
+  if (!w) return null;
+  return WAVE_COLOR_CHAR[w] + (n <= 24 ? '小' : '大') + (n % 2 === 1 ? '单' : '双');
+}
 
 /* ================= 状态 ================= */
 const state = {
   tab: 'liuhe',
   liuhe: null,
   missData: null,
-  backtest: null,
-  missLoading: false,
   missTab: 'zodiac',
   killTab: 'zodiac',
-  loadingTab: {},
   historyYear: new Date().getFullYear(),
-  historyLoading: false,
+  historyRecords: null,
+  historyIsDemo: false,
+  backtests: null,
   user: null,
+  currentRuleType: 'zodiac',
   currentRuleId: null,
-  currentRuleYear: null,
-  helper: {
-    selected: new Set()
-  }
+  currentRuleYear: 'all',
+  missDetail: null,
+  helper: { selected: new Set() }
 };
 
 let allDataPromise = null;
@@ -1756,6 +1792,9 @@ const ruleYears      = document.getElementById('ruleYears');
 const ruleBody       = document.getElementById('ruleBody');
 const ruleClose      = document.getElementById('ruleClose');
 
+const zodiacDetailSheet = document.getElementById('zodiacDetailSheet');
+const zodiacDetailClose = document.getElementById('zodiacDetailClose');
+
 const helperSheet    = document.getElementById('helperSheet');
 const helperClose    = document.getElementById('helperClose');
 const helperBodyEl   = document.getElementById('helperBody');
@@ -1774,7 +1813,6 @@ const bindModal   = document.getElementById('bindModal');
 const bindTitle   = document.getElementById('bindTitle');
 const bindClose   = document.getElementById('bindClose');
 const tgProfile   = document.getElementById('tgProfile');
-const tgTip       = document.getElementById('tgTip');
 
 const devModal      = document.getElementById('devModal');
 const devClose      = document.getElementById('devClose');
@@ -2101,203 +2139,202 @@ async function loadHistoryData() {
   return { records: generateDemoHistory(500), isDemo: true };
 }
 
-/* ================= 杀肖回测 ================= */
-const KILL_RULES = [
-  { id: 'special',          name: '杀上期特肖' },
-  { id: 'p1',               name: '杀上期平1肖' },
-  { id: 'p2',               name: '杀上期平2肖' },
-  { id: 'p3',               name: '杀上期平3肖' },
-  { id: 'p4',               name: '杀上期平4肖' },
-  { id: 'p5',               name: '杀上期平5肖' },
-  { id: 'p6',               name: '杀上期平6肖' },
-  { id: 'special_next',     name: '特肖顺延一位' },
-  { id: 'special_prev',     name: '特肖逆延一位' },
-  { id: 'special_plus3',    name: '特肖顺延三位' },
-  { id: 'special_opposite', name: '特肖对宫' },
-  { id: 'special_p1_sum',   name: '特+平1 合肖' },
-  { id: 'special_p2_sum',   name: '特+平2 合肖' },
-  { id: 'special_p3_sum',   name: '特+平3 合肖' },
-  { id: 'special_p6_sum',   name: '特+平6 合肖' },
-  { id: 'p1_p6_sum',        name: '平1+平6 合肖' },
-  { id: 'p3_p4_sum',        name: '平3+平4 合肖' },
-  { id: 'two_special_sum',  name: '上两期特肖合肖' },
-  { id: 'prev_prev_special',name: '杀上上期特肖' },
-  { id: 'sum_codes_mod',    name: '上期七码和值肖' },
-  { id: 'all_sum',          name: '全肖序号和值肖' },
-  { id: 'shuffle',          name: '打乱组合肖' }
+/* ================= 杀号回测 ================= */
+function extractCodes(r) {
+  return String(r.openCode || '').split(',').map(s => {
+    const n = parseInt(s.trim(), 10);
+    return isNaN(n) ? -1 : n;
+  });
+}
+
+const KILL_RULE_DEFS = [
+  { id:'special',           name:'杀上期特{T}' },
+  { id:'p1',                name:'杀上期平1{T}' },
+  { id:'p2',                name:'杀上期平2{T}' },
+  { id:'p3',                name:'杀上期平3{T}' },
+  { id:'p4',                name:'杀上期平4{T}' },
+  { id:'p5',                name:'杀上期平5{T}' },
+  { id:'p6',                name:'杀上期平6{T}' },
+  { id:'special_next',      name:'特{T}顺延一位' },
+  { id:'special_prev',      name:'特{T}逆延一位' },
+  { id:'special_plus3',     name:'特{T}顺延三位' },
+  { id:'special_opposite',  name:'特{T}对宫' },
+  { id:'special_p1_sum',    name:'特+平1 合{T}' },
+  { id:'special_p2_sum',    name:'特+平2 合{T}' },
+  { id:'special_p3_sum',    name:'特+平3 合{T}' },
+  { id:'special_p6_sum',    name:'特+平6 合{T}' },
+  { id:'p1_p6_sum',         name:'平1+平6 合{T}' },
+  { id:'p3_p4_sum',         name:'平3+平4 合{T}' },
+  { id:'two_special_sum',   name:'上两期特{T}合{T}' },
+  { id:'prev_prev_special', name:'杀上上期特{T}' },
+  { id:'sum_codes_mod',     name:'上期七码和值{T}' },
+  { id:'all_sum',           name:'全{T}序号和值{T}' },
+  { id:'shuffle',           name:'打乱组合{T}' }
 ];
 
-function zIndex(z) {
-  const v = ZODIAC_INDEX[z];
-  return v === undefined ? null : v;
-}
-function zByIndex(i) {
-  return ZODIAC_BY_INDEX[((i % 12) + 12) % 12];
-}
-function killByRule(record, ruleId, prevPrev = null) {
-  const zs = String(record.zodiac || '').split(',').map(s => s.trim());
-  if (zs.length < 7) return null;
-  const special = zs[6];
-  const si = zIndex(special);
-  if (si === null) return null;
-  switch (ruleId) {
-    case 'special': return special;
-    case 'p1': return zs[0];
-    case 'p2': return zs[1];
-    case 'p3': return zs[2];
-    case 'p4': return zs[3];
-    case 'p5': return zs[4];
-    case 'p6': return zs[5];
-    case 'special_next':     return zByIndex(si + 1);
-    case 'special_prev':     return zByIndex(si - 1);
-    case 'special_plus3':    return zByIndex(si + 3);
-    case 'special_opposite': return zByIndex(si + 6);
-    case 'special_p1_sum': {
-      const i = zIndex(zs[0]);
-      return i === null ? null : zByIndex(si + i);
+const KILL_TYPES = {
+  zodiac: {
+    title: '杀肖', label: '肖', mod: 12,
+    values: ZODIAC_BY_INDEX,
+    display: v => ZODIAC_SIMP[v] || v,
+    extract: r => {
+      const zs = String(r.zodiac || '').split(',').map(s => s.trim());
+      if (zs.length < 7) return null;
+      return zs.map(z => { const i = ZODIAC_INDEX[z]; return i === undefined ? -1 : i; });
     }
-    case 'special_p2_sum': {
-      const i = zIndex(zs[1]);
-      return i === null ? null : zByIndex(si + i);
+  },
+  head: {
+    title: '杀头', label: '头', mod: 5,
+    values: [0,1,2,3,4],
+    display: v => v + '头',
+    extract: r => {
+      const cs = extractCodes(r);
+      if (cs.length < 7) return null;
+      return cs.map(n => n < 0 ? -1 : Math.floor(n / 10));
     }
-    case 'special_p3_sum': {
-      const i = zIndex(zs[2]);
-      return i === null ? null : zByIndex(si + i);
+  },
+  tail: {
+    title: '杀尾', label: '尾', mod: 10,
+    values: [0,1,2,3,4,5,6,7,8,9],
+    display: v => v + '尾',
+    extract: r => {
+      const cs = extractCodes(r);
+      if (cs.length < 7) return null;
+      return cs.map(n => n < 0 ? -1 : n % 10);
     }
-    case 'special_p6_sum': {
-      const i = zIndex(zs[5]);
-      return i === null ? null : zByIndex(si + i);
-    }
-    case 'p1_p6_sum': {
-      const i1 = zIndex(zs[0]), i6 = zIndex(zs[5]);
-      return (i1 === null || i6 === null) ? null : zByIndex(i1 + i6);
-    }
-    case 'p3_p4_sum': {
-      const i3 = zIndex(zs[2]), i4 = zIndex(zs[3]);
-      return (i3 === null || i4 === null) ? null : zByIndex(i3 + i4);
-    }
-    case 'two_special_sum': {
-      if (!prevPrev) return null;
-      const pz = String(prevPrev.zodiac || '').split(',').map(s => s.trim());
-      if (pz.length < 7) return null;
-      const pi = zIndex(pz[6]);
-      return pi === null ? null : zByIndex(si + pi);
-    }
-    case 'prev_prev_special': {
-      if (!prevPrev) return null;
-      const pz = String(prevPrev.zodiac || '').split(',').map(s => s.trim());
-      if (pz.length < 7) return null;
-      return pz[6];
-    }
-    case 'sum_codes_mod': {
-      const codes = String(record.openCode || '').split(',')
-        .map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
-      if (codes.length < 7) return null;
-      const sum = codes.reduce((a, b) => a + b, 0);
-      return zByIndex(sum % 12);
-    }
-    case 'all_sum': {
-      let sum = 0, ok = true;
-      zs.forEach(z => {
-        const i = zIndex(z);
-        if (i === null) ok = false; else sum += i;
+  },
+  wave: {
+    title: '杀波', label: '波', mod: 12,
+    values: WAVE_COMBO_ORDER,
+    display: v => v,
+    extract: r => {
+      const cs = extractCodes(r);
+      if (cs.length < 7) return null;
+      return cs.map(n => {
+        if (n < 0) return -1;
+        const combo = numToWaveCombo(n);
+        return combo ? WAVE_COMBO_ORDER.indexOf(combo) : -1;
       });
-      return ok ? zByIndex(sum) : null;
-    }
-    case 'shuffle': {
-      let sum = 0, ok = true;
-      zs.forEach((z, i) => {
-        const idx = zIndex(z);
-        if (idx === null) ok = false;
-        else sum += idx * (i + 1);
-      });
-      return ok ? zByIndex(sum) : null;
     }
   }
-  return null;
+};
+
+function computeKillIdx(ruleId, idx7, ppIdx7, mod, codeSum) {
+  if (!idx7 || idx7.length < 7) return -1;
+  const si = idx7[6];
+  if (si < 0) return -1;
+  const g = i => idx7[i];
+  switch (ruleId) {
+    case 'special': return si;
+    case 'p1': return g(0);
+    case 'p2': return g(1);
+    case 'p3': return g(2);
+    case 'p4': return g(3);
+    case 'p5': return g(4);
+    case 'p6': return g(5);
+    case 'special_next': return (si + 1) % mod;
+    case 'special_prev': return (si - 1 + mod) % mod;
+    case 'special_plus3': return (si + 3) % mod;
+    case 'special_opposite': return (si + Math.floor(mod / 2)) % mod;
+    case 'special_p1_sum': { const v = g(0); return v < 0 ? -1 : (si + v) % mod; }
+    case 'special_p2_sum': { const v = g(1); return v < 0 ? -1 : (si + v) % mod; }
+    case 'special_p3_sum': { const v = g(2); return v < 0 ? -1 : (si + v) % mod; }
+    case 'special_p6_sum': { const v = g(5); return v < 0 ? -1 : (si + v) % mod; }
+    case 'p1_p6_sum': { const a = g(0), b = g(5); return (a < 0 || b < 0) ? -1 : (a + b) % mod; }
+    case 'p3_p4_sum': { const a = g(2), b = g(3); return (a < 0 || b < 0) ? -1 : (a + b) % mod; }
+    case 'two_special_sum': {
+      if (!ppIdx7 || ppIdx7.length < 7) return -1;
+      const pi = ppIdx7[6];
+      return pi < 0 ? -1 : (si + pi) % mod;
+    }
+    case 'prev_prev_special': {
+      if (!ppIdx7 || ppIdx7.length < 7) return -1;
+      return ppIdx7[6];
+    }
+    case 'sum_codes_mod': {
+      if (codeSum == null || isNaN(codeSum)) return -1;
+      return ((codeSum % mod) + mod) % mod;
+    }
+    case 'all_sum': {
+      let s = 0;
+      for (let i = 0; i < 7; i++) { if (idx7[i] < 0) return -1; s += idx7[i]; }
+      return s % mod;
+    }
+    case 'shuffle': {
+      let s = 0;
+      for (let i = 0; i < 7; i++) { if (idx7[i] < 0) return -1; s += idx7[i] * (i + 1); }
+      return s % mod;
+    }
+  }
+  return -1;
 }
 
-function computeCurrentKill(records) {
-  if (records.length < 2) return {};
-  const prev = records[0];
-  const prevPrev = records[1];
-  const result = {};
-  KILL_RULES.forEach(rule => {
-    result[rule.id] = killByRule(prev, rule.id, prevPrev);
-  });
-  return result;
-}
-
-function computeBacktest(records) {
-  const results = KILL_RULES.map(r => ({
-    ...r,
-    success: 0, fail: 0,
-    curWin: 0, curLose: 0,
-    maxWin: 0, maxLose: 0,
-    recent: [],
-    details: [],
-    currentKill: null
+function computeBacktestFor(typeKey, records) {
+  const cfg = KILL_TYPES[typeKey];
+  const mod = cfg.mod;
+  const defs = KILL_RULE_DEFS.map(d => ({
+    id: d.id,
+    name: d.name.replace(/\{T\}/g, cfg.label)
   }));
+
+  const per = records.map(r => {
+    const idx7 = cfg.extract(r);
+    const cs = extractCodes(r);
+    const sum = cs.some(n => n < 0) ? null : cs.reduce((a, b) => a + b, 0);
+    return { idx7, sum };
+  });
+
+  const results = defs.map(d => ({
+    ...d,
+    success: 0, fail: 0, total: 0, rate: 0,
+    curWin: 0, curLose: 0, maxWin: 0, maxLose: 0,
+    recent: [], details: [],
+    currentKillLabel: ''
+  }));
+
   const end = records.length - 1;
-  if (end <= 0) return { results, tested: 0 };
+  if (end <= 0) return { typeKey, results, tested: 0 };
 
-  const currentKills = computeCurrentKill(records);
+  defs.forEach((def, idx) => {
+    const k = computeKillIdx(def.id, per[0].idx7, per[1] && per[1].idx7, mod, per[0].sum);
+    if (k >= 0) results[idx].currentKillLabel = cfg.display(cfg.values[k]);
+  });
 
-  KILL_RULES.forEach((rule, idx) => {
-    const r = results[idx];
-    r.currentKill = currentKills[rule.id] || null;
-
-    let currentDone = false;
-    let curWinCount = 0;
-    let curLoseCount = 0;
+  defs.forEach((def, ridx) => {
+    const r = results[ridx];
+    let currentDone = false, curWinCount = 0, curLoseCount = 0;
     let tempWin = 0, tempLose = 0;
 
     for (let i = 0; i < end; i++) {
-      const current = records[i];
-      const prev = records[i + 1];
-      const prevPrev = records[i + 2] || null;
-      const currentZs = String(current.zodiac || '').split(',').map(s => s.trim());
-      if (currentZs.length < 7) continue;
-      const currentSpecial = currentZs[6];
-      const kill = killByRule(prev, rule.id, prevPrev);
-      if (!kill) continue;
-      const ok = currentSpecial !== kill;
+      const cur = per[i], prev = per[i + 1], pp = per[i + 2] || null;
+      if (!cur.idx7 || cur.idx7.length < 7) continue;
+      const actual = cur.idx7[6];
+      if (actual < 0) continue;
 
+      const k = computeKillIdx(def.id, prev.idx7, pp && pp.idx7, mod, prev.sum);
+      if (k < 0) continue;
+
+      const ok = actual !== k;
       if (ok) r.success++; else r.fail++;
 
-      if (ok) {
-        tempWin++;
-        tempLose = 0;
-        if (tempWin > r.maxWin) r.maxWin = tempWin;
-      } else {
-        tempLose++;
-        tempWin = 0;
-        if (tempLose > r.maxLose) r.maxLose = tempLose;
-      }
+      if (ok) { tempWin++; tempLose = 0; if (tempWin > r.maxWin) r.maxWin = tempWin; }
+      else { tempLose++; tempWin = 0; if (tempLose > r.maxLose) r.maxLose = tempLose; }
 
       if (!currentDone) {
-        if (i === 0) {
-          if (ok) curWinCount = 1;
-          else curLoseCount = 1;
-        } else {
-          if (ok) {
-            if (curLoseCount > 0) currentDone = true;
-            else curWinCount++;
-          } else {
-            if (curWinCount > 0) currentDone = true;
-            else curLoseCount++;
-          }
+        if (i === 0) { if (ok) curWinCount = 1; else curLoseCount = 1; }
+        else {
+          if (ok) { if (curLoseCount > 0) currentDone = true; else curWinCount++; }
+          else { if (curWinCount > 0) currentDone = true; else curLoseCount++; }
         }
       }
 
-      const year = String(current.expect || '').slice(0, 4);
       r.details.push({
-        expect: current.expect || '',
-        time: (current.openTime || '').slice(5, 16),
-        kill,
-        actual: currentSpecial,
+        expect: records[i].expect || '',
+        time: (records[i].openTime || '').slice(5, 16),
+        kill: cfg.display(cfg.values[k]),
+        actual: cfg.display(cfg.values[actual]),
         ok,
-        year
+        year: String(records[i].expect || '').slice(0, 4)
       });
 
       if (r.recent.length < 30) r.recent.push(ok);
@@ -2305,12 +2342,20 @@ function computeBacktest(records) {
 
     r.curWin = curWinCount;
     r.curLose = curLoseCount;
-    const total = r.success + r.fail;
-    r.total = total;
-    r.rate = total > 0 ? Math.round(r.success / total * 100) : 0;
+    r.total = r.success + r.fail;
+    r.rate = r.total > 0 ? Math.round(r.success / r.total * 100) : 0;
   });
 
-  return { results, tested: end };
+  return { typeKey, results, tested: end };
+}
+
+function computeAllBacktests() {
+  const records = state.historyRecords;
+  if (!records) return;
+  state.backtests = {};
+  ['zodiac','head','tail','wave'].forEach(k => {
+    state.backtests[k] = computeBacktestFor(k, records);
+  });
 }
 
 function rateCls(rate) {
@@ -2319,1502 +2364,1065 @@ function rateCls(rate) {
   return 'low';
 }
 
-function currentStatusHTML(r) {
-  if (r.curWin > 0) return `<span class="bt-cur win">连中${r.curWin}</span>`;
-  if (r.curLose > 0) return `<span class="bt-cur lose">连挂${r.curLose}</span>`;
-  return '';
-}
-
-function currentKillHTML(kill) {
-  if (!kill) return '';
-  const disp = ZODIAC_SIMP[kill] || kill;
-  return `<span class="bt-kill"><span class="arrow">杀</span>${disp}</span>`;
-}
-
 /* ================= 主卡片渲染 ================= */
-function pickTopByMiss(missObj, labelMap) {
-  const entries = Object.keys(missObj).map(k => ({
-    key: k, label: labelMap ? (labelMap[k] ?? k) : k, val: missObj[k]
-  }));
-  entries.sort((a, b) => b.val - a.val);
-  return entries.slice(0, KILL_TOP_N);
-}
-function killItemHTML(item) {
-  return `<div class="kill-item">
-    <div class="kill-name">${item.label}</div>
-    <div class="kill-miss">${item.val} 期未开</div>
-  </div>`;
-}
 function renderKillSummary() {
-  if (state.killTab === 'zodiac') { renderKillBacktest(); return; }
-  const data = state.missData;
-  if (!data) {
-    killSummaryBody.innerHTML = '<div class="ms-loading"><span class="mini-spin"></span>计算中…</div>';
-    return;
-  }
-  const { headMiss, tailMiss } = data;
-  let list;
-  if (state.killTab === 'head') list = pickTopByMiss(headMiss, (k) => `${k}头`);
-  else if (state.killTab === 'tail') list = pickTopByMiss(tailMiss, (k) => `${k}尾`);
-  else list = [];
-  killSummaryBody.innerHTML = `<div class="kill-items">${list.map(killItemHTML).join('')}</div>`;
-  killTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.killTab));
-}
-function renderKillBacktest() {
-  killTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === 'zodiac'));
-  if (!state.backtest) {
+  const typeKey = state.killTab;
+  const bt = state.backtests && state.backtests[typeKey];
+  if (!bt) {
     killSummaryBody.innerHTML = '<div class="ms-loading"><span class="mini-spin"></span>回测中…</div>';
     return;
   }
-  const sorted = [...state.backtest.results]
-    .filter(r => r.total > 0)
-    .sort((a, b) => b.rate - a.rate)
-    .slice(0, 4);
-  killSummaryBody.innerHTML = `<div class="bt-list">
-    ${sorted.map(r => `<div class="bt-item" data-rule="${r.id}">
-      <div class="bt-row1">
-        <div class="bt-name">${r.name}</div>
-        ${currentKillHTML(r.currentKill)}
-        ${currentStatusHTML(r)}
-        <div class="bt-rate ${rateCls(r.rate)}">${r.rate}%</div>
-      </div>
-      <div class="bt-row2">
-        <div class="bt-dots">
-          ${r.recent.slice(-12).map(ok => `<span class="bt-dot ${ok ? 'ok' : 'fail'}"></span>`).join('')}
-        </div>
-      </div>
-    </div>`).join('')}
-  </div>`;
-}
-
-/* ================= 遗漏面板 ================= */
-function missLevelClass(val) {
-  if (val === 0) return 'hot';
-  if (val <= 5) return 'warm';
-  if (val <= 15) return 'cool';
-  return 'cold';
-}
-function buildMissTabHTML(data, tab) {
-  const { zodiacMiss, waveMiss, headMiss, tailMiss, total } = data;
-  function cellHTML(name, val, extraCls = '') {
-    const lv = missLevelClass(val);
-    const unit = val === 0 ? '本期' : '期未开';
-    return `<div class="miss-cell ${lv}${extraCls}">
-      <div class="c-name">${name}</div>
-      <div class="c-val">${val}</div>
-      <div class="c-unit">${unit}</div>
-    </div>`;
-  }
-  if (tab === 'zodiac') {
-    const cells = ZODIAC_ORDER.map(z => cellHTML(ZODIAC_SIMP[z] || z, zodiacMiss[z] ?? total)).join('');
-    return `<div class="miss-content"><div class="miss-section">
-      <div class="miss-section-title">特肖遗漏<span class="miss-desc">该生肖多少期没在特码出现</span></div>
-      <div class="miss-grid cols-4">${cells}</div>
-    </div></div>${legendHTML(total)}`;
-  }
-  if (tab === 'wave') {
-    const WAVE_NAME = { red: '红波', blue: '蓝波', green: '绿波' };
-    const cells = ['red','blue','green'].map(w => cellHTML(WAVE_NAME[w], waveMiss[w] ?? total, ` wave-${w}`)).join('');
-    return `<div class="miss-content"><div class="miss-section">
-      <div class="miss-section-title">波色遗漏<span class="miss-desc">该波色多少期没在特码出现</span></div>
-      <div class="miss-grid cols-3">${cells}</div>
-    </div></div>${legendHTML(total)}`;
-  }
-  if (tab === 'head') {
-    const cells = [0,1,2,3,4].map(h => cellHTML(`${h} 头`, headMiss[h] ?? total)).join('');
-    return `<div class="miss-content"><div class="miss-section">
-      <div class="miss-section-title">头数遗漏<span class="miss-desc">特码十位数多少期没出现</span></div>
-      <div class="miss-grid cols-5">${cells}</div>
-    </div></div>${legendHTML(total)}`;
-  }
-  if (tab === 'tail') {
-    const cells = [0,1,2,3,4,5,6,7,8,9].map(t => cellHTML(`${t} 尾`, tailMiss[t] ?? total)).join('');
-    return `<div class="miss-content"><div class="miss-section">
-      <div class="miss-section-title">尾数遗漏<span class="miss-desc">特码个位数多少期没出现</span></div>
-      <div class="miss-grid cols-5">${cells}</div>
-    </div></div>${legendHTML(total)}`;
-  }
-  return '';
-}
-function legendHTML(total) {
-  return `<div class="miss-legend">
-    <div class="dots">
-      <span class="dot-item"><span class="dot hot"></span>本期开出</span>
-      <span class="dot-item"><span class="dot warm"></span>1–5 期</span>
-      <span class="dot-item"><span class="dot cool"></span>6–15 期</span>
-      <span class="dot-item"><span class="dot cold"></span>16 期以上</span>
-    </div>
-    数值 = 距今多少期未在特码出现。0 表示本期特码就是该值。统计范围：最近 ${total} 期特码。
-  </div>`;
-}
-function renderMissTab() {
-  const data = state.missData;
-  if (!data) return;
-  missSheetBody.innerHTML = buildMissTabHTML(data, state.missTab);
-  missTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.missTab));
-}
-
-/* ================= 回测面板 ================= */
-function renderBacktestPanel() {
-  if (!state.backtest) {
-    backtestBody.innerHTML = '<div class="state-box"><span>回测中…</span></div>';
+  const sorted = [...bt.results].sort((a, b) => b.rate - a.rate);
+  const top = sorted.slice(0, 5);
+  if (!top.length) {
+    killSummaryBody.innerHTML = '<div class="ms-empty">暂无数据</div>';
     return;
   }
-  const sorted = [...state.backtest.results]
-    .filter(r => r.total > 0)
-    .sort((a, b) => b.rate - a.rate);
-  backtestSub.textContent = `共 ${state.backtest.tested} 期历史`;
+  killSummaryBody.innerHTML = '<div class="bt-list">' + top.map(r => {
+    const dots = r.recent.slice(0, 20).map(ok => `<span class="bt-dot ${ok ? 'ok' : 'fail'}"></span>`).join('');
+    const cur = r.curWin > 0 ? `<span class="bt-cur win">连中${r.curWin}</span>` :
+                r.curLose > 0 ? `<span class="bt-cur lose">连挂${r.curLose}</span>` : '';
+    const kill = r.currentKillLabel ? `<span class="bt-kill"><span class="arrow">杀</span>${escapeHtml(r.currentKillLabel)}</span>` : '';
+    return `<div class="bt-item" data-rule="${r.id}">
+      <div class="bt-row1">
+        <span class="bt-name">${escapeHtml(r.name)}</span>
+        ${kill}
+        ${cur}
+        <span class="bt-rate ${rateCls(r.rate)}">${r.rate}%</span>
+      </div>
+      <div class="bt-row2"><div class="bt-dots">${dots}</div></div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function renderBacktestSheet() {
+  const typeKey = state.killTab;
+  const cfg = KILL_TYPES[typeKey];
+  const bt = state.backtests && state.backtests[typeKey];
+  const titleEl = document.getElementById('backtestTitle');
+  if (titleEl) titleEl.textContent = cfg.title + '回测';
+  if (!bt) {
+    backtestSub.textContent = '计算中…';
+    backtestBody.innerHTML = '<div class="state-box"><div class="spinner"></div><span>回测中…</span></div>';
+    return;
+  }
+  const sorted = [...bt.results].sort((a, b) => b.rate - a.rate);
+  backtestSub.textContent = `共 ${bt.tested} 期 · ${sorted.length} 条规则`;
   backtestBody.innerHTML = `<div class="bt-full-list">
-    <div class="bt-full-note">
-      <b>说明：</b>用全部历史数据回测，杀肖 = 预测本期特肖 ≠ 杀肖，即本期<b>特码生肖</b>不是该肖就算 ✅。
-      理论上单杀一个肖成功率约 <b>91.7%</b>（11/12）。点击任意规则可查看当年每一期的详细回测。
-    </div>
+    <div class="bt-full-note">按胜率从高到低排序，点击任意规则可查看逐期明细。</div>
     ${sorted.map(r => {
-      let streakHTML = '';
-      if (r.curWin > 0) {
-        streakHTML += `<span class="streak-item win">当前连中 ${r.curWin} 期</span>`;
-      } else if (r.curLose > 0) {
-        streakHTML += `<span class="streak-item lose">当前连挂 ${r.curLose} 期</span>`;
-      }
-      streakHTML += `<span class="streak-item">最大连中 ${r.maxWin} 期</span>`;
-      streakHTML += `<span class="streak-item">最大连挂 ${r.maxLose} 期</span>`;
-
-      const killDisp = r.currentKill ? (ZODIAC_SIMP[r.currentKill] || r.currentKill) : '—';
-
+      const dots = r.recent.slice(0, 30).map(ok => `<span class="bt-full-dot ${ok ? 'ok' : 'fail'}">${ok ? '✓' : '×'}</span>`).join('');
+      const cur = r.curWin > 0 ? `<span class="streak-item win">当前连中 ${r.curWin}</span>` :
+                  r.curLose > 0 ? `<span class="streak-item lose">当前连挂 ${r.curLose}</span>` : '';
       return `<div class="bt-full-item" data-rule="${r.id}">
         <div class="bt-full-head">
-          <div class="bt-full-name">${r.name}</div>
-          <div class="bt-full-rate ${rateCls(r.rate)}">${r.rate}%</div>
+          <span class="bt-full-name">${escapeHtml(r.name)}</span>
+          <span class="bt-full-rate ${rateCls(r.rate)}">${r.rate}%</span>
         </div>
-        <div class="bt-full-kill">
-          <span class="lbl">本期杀</span>
-          <span style="font-size:14px;font-weight:900;">${killDisp}</span>
+        ${r.currentKillLabel ? `<div class="bt-full-kill"><span class="lbl">本期杀</span> ${escapeHtml(r.currentKillLabel)}</div>` : ''}
+        <div class="bt-full-meta">共 ${r.total} 期 · 成功 ${r.success} · 失败 ${r.fail}</div>
+        <div class="bt-full-streak">
+          ${cur}
+          <span class="streak-item">最大连中 ${r.maxWin}</span>
+          <span class="streak-item lose">最大连挂 ${r.maxLose}</span>
         </div>
-        <div class="bt-full-meta">✅ ${r.success} 期 · ❌ ${r.fail} 期 · 共 ${r.total} 期</div>
-        <div class="bt-full-streak">${streakHTML}</div>
-        <div class="bt-full-dots">
-          ${r.recent.slice(0, 20).map(ok => `<span class="bt-full-dot ${ok ? 'ok' : 'fail'}">${ok ? '✓' : '×'}</span>`).join('')}
-        </div>
+        <div class="bt-full-dots">${dots}</div>
       </div>`;
     }).join('')}
   </div>`;
 }
 
-/* ================= 规则详情面板 ================= */
-function renderRuleSummary(rule) {
-  const rateColor = rule.rate >= 88 ? 'green' : rule.rate >= 80 ? 'gold' : 'red';
-  ruleSummary.innerHTML = `
-    <div class="rule-stat">
-      <div class="k">成功率</div>
-      <div class="v ${rateColor}">${rule.rate}%</div>
-    </div>
-    <div class="rule-stat">
-      <div class="k">中/挂</div>
-      <div class="v">${rule.success}/${rule.fail}</div>
-    </div>
-    <div class="rule-stat">
-      <div class="k">最大连中</div>
-      <div class="v green">${rule.maxWin}</div>
-    </div>
-    <div class="rule-stat">
-      <div class="k">最大连挂</div>
-      <div class="v red">${rule.maxLose}</div>
-    </div>
-    <div class="rule-stat">
-      <div class="k">当前状态</div>
-      <div class="v ${rule.curWin > 0 ? 'green' : rule.curLose > 0 ? 'red' : ''}">
-        ${rule.curWin > 0 ? '连中' + rule.curWin : rule.curLose > 0 ? '连挂' + rule.curLose : '—'}
-      </div>
-    </div>
-  `;
-}
-
-function renderRuleYears(rule, activeYear) {
-  const years = [...new Set(rule.details.map(d => d.year))].sort().reverse();
-  ruleYears.innerHTML = years.map(y =>
-    `<button class="rule-year${y === activeYear ? ' active' : ''}" data-year="${y}">${y} 年</button>`
-  ).join('');
-  return years;
-}
-
-function renderRuleDetailList(rule, year) {
-  const list = rule.details.filter(d => d.year === year);
-  if (!list.length) {
-    ruleBody.innerHTML = `<div class="state-box"><span>${year} 年暂无数据</span></div>`;
-    return;
-  }
-  ruleBody.innerHTML = list.map(d => {
-    const killDisp = ZODIAC_SIMP[d.kill] || d.kill || '?';
-    const actualDisp = ZODIAC_SIMP[d.actual] || d.actual || '?';
-    return `<div class="rule-detail-item">
-      <span class="d-issue">${d.expect}</span>
-      <span class="d-time">${d.time}</span>
-      <span class="d-kill">杀${killDisp}</span>
-      <span class="d-arrow">→</span>
-      <span class="d-actual">开${actualDisp}</span>
-      <span class="d-result ${d.ok ? 'ok' : 'fail'}">${d.ok ? '✓' : '×'}</span>
-    </div>`;
-  }).join('');
-}
-
-function openRuleDetail(ruleId) {
-  if (!state.backtest) return;
-  const rule = state.backtest.results.find(r => r.id === ruleId);
-  if (!rule) return;
-
+/* ================= 规则详情 ================= */
+function openRuleSheet(typeKey, ruleId) {
+  state.currentRuleType = typeKey;
   state.currentRuleId = ruleId;
-  ruleSheetTitle.textContent = rule.name;
-  ruleSheetSub.textContent = `共 ${rule.total} 期`;
-
-  renderRuleSummary(rule);
-
-  if (rule.currentKill) {
-    ruleKillVal.textContent = ZODIAC_SIMP[rule.currentKill] || rule.currentKill;
-  } else {
-    ruleKillVal.textContent = '—';
-  }
-
-  const years = renderRuleYears(rule, null);
-  if (!years.length) {
-    ruleBody.innerHTML = '<div class="state-box"><span>暂无详情数据</span></div>';
-    ruleYears.innerHTML = '';
-    ruleSheet.classList.add('open');
-    return;
-  }
-
-  const defaultYear = years[0];
-  state.currentRuleYear = defaultYear;
-  renderRuleYears(rule, defaultYear);
-  renderRuleDetailList(rule, defaultYear);
-
+  state.currentRuleYear = 'all';
   ruleSheet.classList.add('open');
+  renderRuleSheet();
 }
 
-function closeRuleDetail() { ruleSheet.classList.remove('open'); }
+function renderRuleSheet() {
+  const typeKey = state.currentRuleType;
+  const ruleId = state.currentRuleId;
+  const bt = state.backtests && state.backtests[typeKey];
+  if (!bt) return;
+  const r = bt.results.find(x => x.id === ruleId);
+  if (!r) return;
 
-ruleClose.addEventListener('click', closeRuleDetail);
-ruleSheet.addEventListener('click', e => { if (e.target === ruleSheet) closeRuleDetail(); });
+  ruleSheetTitle.textContent = r.name;
+  ruleSheetSub.textContent = `共 ${r.total} 期`;
 
-ruleYears.addEventListener('click', e => {
-  const btn = e.target.closest('.rule-year');
-  if (!btn) return;
-  const year = btn.dataset.year;
-  const rule = state.backtest?.results.find(r => r.id === state.currentRuleId);
-  if (!rule) return;
-  state.currentRuleYear = year;
-  document.querySelectorAll('.rule-year').forEach(b => {
-    b.classList.toggle('active', b.dataset.year === year);
-  });
-  renderRuleDetailList(rule, year);
-  ruleBody.scrollTop = 0;
-});
+  ruleSummary.innerHTML = `
+    <div class="rule-stat"><div class="k">总期数</div><div class="v">${r.total}</div></div>
+    <div class="rule-stat"><div class="k">成功</div><div class="v green">${r.success}</div></div>
+    <div class="rule-stat"><div class="k">失败</div><div class="v red">${r.fail}</div></div>
+    <div class="rule-stat"><div class="k">胜率</div><div class="v gold">${r.rate}%</div></div>
+    <div class="rule-stat"><div class="k">最大连中</div><div class="v">${r.maxWin}</div></div>
+  `;
 
-/* ================= 挑码助手（重构版） ================= */
-function getNumFeatures(n) {
-  const head = Math.floor(n / 10);
-  const tail = n % 10;
-  const sum = head + tail;
-  const isBig = n >= 25;
-  const isOdd = n % 2 !== 0;
-  const isSumOdd = sum % 2 !== 0;
-  const isTailBig = tail >= 5;
-  const isSumBig = sum >= 7;
+  ruleKillVal.textContent = r.currentKillLabel || '—';
 
-  const features = [];
-  features.push(isOdd ? '單' : '雙');
-  features.push(isBig ? '大' : '小');
-  features.push(isSumOdd ? '合單' : '合雙');
-  features.push(isBig ? (isOdd ? '大單' : '大雙') : (isOdd ? '小單' : '小雙'));
-  features.push(isSumBig ? '合大' : '合小');
-  features.push(isTailBig ? '尾大' : '尾小');
-  
-  return features;
+  const years = [...new Set(r.details.map(d => d.year))].filter(Boolean).sort().reverse();
+  if (state.currentRuleYear !== 'all' && !years.includes(state.currentRuleYear)) state.currentRuleYear = 'all';
+  ruleYears.innerHTML = `<button class="rule-year ${state.currentRuleYear === 'all' ? 'active' : ''}" data-year="all">全部</button>` +
+    years.map(y => `<button class="rule-year ${state.currentRuleYear === y ? 'active' : ''}" data-year="${y}">${y}</button>`).join('');
+
+  const list = state.currentRuleYear === 'all' ? r.details : r.details.filter(d => d.year === state.currentRuleYear);
+  if (!list.length) {
+    ruleBody.innerHTML = '<div class="ms-empty">暂无数据</div>';
+    return;
+  }
+  ruleBody.innerHTML = list.map(d => `
+    <div class="rule-detail-item">
+      <span class="d-issue">${escapeHtml(d.expect)}</span>
+      <span class="d-time">${escapeHtml(d.time)}</span>
+      <span class="d-kill">杀 ${escapeHtml(d.kill)}</span>
+      <span class="d-arrow">→</span>
+      <span class="d-actual">开 ${escapeHtml(d.actual)}</span>
+      <span class="d-result ${d.ok ? 'ok' : 'fail'}">${d.ok ? '✓' : '×'}</span>
+    </div>
+  `).join('');
 }
 
-function matchNum(n, selected) {
-  if (selected.size === 0) return true;
-
-  const zodiac = NUM_TO_ZODIAC[n];
-  const wave = WAVE_LABEL[NUM_TO_WAVE[n]].replace('红','紅').replace('蓝','藍').replace('绿','綠');
-  const head = Math.floor(n / 10);
-  const tail = n % 10;
-
-  // 1. 生肖组
-  const selectedZodiacs = [...selected].filter(s => ZODIAC_ORDER.includes(s));
-  if (selectedZodiacs.length > 0) {
-    if (!selectedZodiacs.includes(zodiac) && !selectedZodiacs.includes(ZODIAC_SIMP[zodiac])) return false;
-  }
-
-  // 2. 头数组（0头~4头）
-  const selectedHeads = [...selected].filter(s => /^\d头$/.test(s));
-  if (selectedHeads.length > 0) {
-    if (!selectedHeads.includes(head + '头')) return false;
-  }
-
-  // 3. 尾数组（0尾~9尾）
-  const selectedTails = [...selected].filter(s => /^\d尾$/.test(s));
-  if (selectedTails.length > 0) {
-    if (!selectedTails.includes(tail + '尾')) return false;
-  }
-
-  // 4. 波色组
-  const selectedWaves = [...selected].filter(s => ['紅波','藍波','綠波'].includes(s));
-  if (selectedWaves.length > 0) {
-    if (!selectedWaves.includes(wave)) return false;
-  }
-
-  return true;
+/* ================= 特码提取 ================= */
+function specialZodiacOf(r) {
+  const zs = String(r.zodiac || '').split(',').map(s => s.trim());
+  if (zs.length < 7) return null;
+  const i = ZODIAC_INDEX[zs[6]];
+  return i === undefined ? null : ZODIAC_BY_INDEX[i];
+}
+function specialTailOf(r) {
+  const cs = extractCodes(r);
+  if (cs.length < 7) return null;
+  const n = cs[6];
+  return n < 0 ? null : n % 10;
+}
+function specialHeadOf(r) {
+  const cs = extractCodes(r);
+  if (cs.length < 7) return null;
+  const n = cs[6];
+  return n < 0 ? null : Math.floor(n / 10);
+}
+function specialWaveOf(r) {
+  const cs = extractCodes(r);
+  if (cs.length < 7) return null;
+  const n = cs[6];
+  return n < 0 ? null : NUM_TO_WAVE[n] || null;
+}
+function specialNumberCode(r) {
+  const cs = extractCodes(r);
+  if (cs.length < 7) return null;
+  const n = cs[6];
+  return n < 0 ? null : n;
 }
 
-function initHelper() {
-  if (helperGroupsEl.innerHTML.trim() !== '') return;
+/* ================= 遗漏面板 ================= */
+function missHeatCls(miss, total) {
+  if (miss >= Math.max(10, total * 0.15)) return 'cold';
+  if (miss <= 3) return 'hot';
+  return '';
+}
 
-  helperGroupsEl.innerHTML = HELPER_GROUPS.map(group => {
-    return `
-      <div class="helper-block">
-        <div class="helper-block-title">${group.name}</div>
-        <div class="helper-options">
-          ${group.items.map(item => {
-            const isBig = group.isBig ? ' big-btn' : '';
-            return `<button class="filter-btn${isBig}" data-val="${item}">${item}</button>`;
-          }).join('')}
-        </div>
+function renderZodiacMiss(data) {
+  const { zodiacMiss, total } = data;
+  const list = ZODIAC_ORDER.map(z => ({ z, miss: zodiacMiss[z] || 0, disp: ZODIAC_SIMP[z] || z }));
+  list.sort((a, b) => b.miss - a.miss);
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">生肖遗漏<span class="miss-desc">共 ${total} 期 · 按遗漏降序</span></div>
+      <div class="miss-grid cols-4">
+        ${list.map(e => `
+          <div class="miss-cell ${missHeatCls(e.miss, total)}">
+            <div class="c-name">${e.disp}</div>
+            <div class="c-val">${e.miss}</div>
+            <div class="c-unit">期未开</div>
+            <button class="c-detail" data-type="zodiac" data-key="${e.z}">详情</button>
+          </div>
+        `).join('')}
       </div>
-    `;
-  }).join('');
+    </div>
+    <div class="miss-legend">
+      <div class="dots">
+        <span class="dot-item"><span class="dot hot"></span>近期开出</span>
+        <span class="dot-item"><span class="dot cool"></span>较久未开</span>
+        <span class="dot-item"><span class="dot cold"></span>长期未开</span>
+      </div>
+      点击任意项目下方「详情」可查看历史最久、当前遗漏、平均遗漏和逐次明细。
+    </div>
+  </div>`;
+}
 
-  helperGroupsEl.addEventListener('click', e => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    const val = btn.dataset.val;
-    if (state.helper.selected.has(val)) {
-      state.helper.selected.delete(val);
-      btn.classList.remove('active');
-    } else {
-      state.helper.selected.add(val);
-      btn.classList.add('active');
-    }
-    renderHelperResult();
+function renderWaveMiss(data) {
+  const { waveMiss, total } = data;
+  const list = [
+    { key: 'red', name: '红波', cls: 'wave-red' },
+    { key: 'blue', name: '蓝波', cls: 'wave-blue' },
+    { key: 'green', name: '绿波', cls: 'wave-green' }
+  ].map(e => ({ ...e, miss: waveMiss[e.key] || 0 }));
+  list.sort((a, b) => b.miss - a.miss);
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">波色遗漏<span class="miss-desc">共 ${total} 期</span></div>
+      <div class="miss-grid cols-3">
+        ${list.map(e => `
+          <div class="miss-cell ${missHeatCls(e.miss, total)} ${e.cls}">
+            <div class="c-name">${e.name}</div>
+            <div class="c-val">${e.miss}</div>
+            <div class="c-unit">期未开</div>
+            <button class="c-detail" data-type="wave" data-key="${e.key}">详情</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHeadMiss(data) {
+  const { headMiss, total } = data;
+  const list = [0,1,2,3,4].map(h => ({ h, miss: headMiss[h] || 0 }));
+  list.sort((a, b) => b.miss - a.miss);
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">头数遗漏<span class="miss-desc">共 ${total} 期</span></div>
+      <div class="miss-grid cols-5">
+        ${list.map(e => `
+          <div class="miss-cell ${missHeatCls(e.miss, total)}">
+            <div class="c-name">${e.h}头</div>
+            <div class="c-val">${e.miss}</div>
+            <div class="c-unit">期未开</div>
+            <button class="c-detail" data-type="head" data-key="${e.h}">详情</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderTailMiss(data) {
+  const { tailMiss, total } = data;
+  const list = [0,1,2,3,4,5,6,7,8,9].map(t => ({ t, miss: tailMiss[t] || 0 }));
+  list.sort((a, b) => b.miss - a.miss);
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">尾数遗漏<span class="miss-desc">共 ${total} 期</span></div>
+      <div class="miss-grid cols-5">
+        ${list.map(e => `
+          <div class="miss-cell ${missHeatCls(e.miss, total)}">
+            <div class="c-name">${e.t}尾</div>
+            <div class="c-val">${e.miss}</div>
+            <div class="c-unit">期未开</div>
+            <button class="c-detail" data-type="tail" data-key="${e.t}">详情</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRepeatMiss() {
+  const records = state.historyRecords || [];
+  const N = records.length;
+  const zMiss = {}; ZODIAC_ORDER.forEach(z => zMiss[z] = null);
+  const tMiss = {}; for (let i = 0; i < 10; i++) tMiss[i] = null;
+  const wMiss = { red: null, blue: null, green: null };
+
+  for (let i = 0; i < N - 1; i++) {
+    const cur = records[i], prev = records[i + 1];
+    const cz = specialZodiacOf(cur), pz = specialZodiacOf(prev);
+    const ct = specialTailOf(cur), pt = specialTailOf(prev);
+    const cw = specialWaveOf(cur), pw = specialWaveOf(prev);
+    if (cz && cz === pz && zMiss[cz] === null) zMiss[cz] = i;
+    if (ct !== null && ct === pt && tMiss[ct] === null) tMiss[ct] = i;
+    if (cw && cw === pw && wMiss[cw] === null) wMiss[cw] = i;
+  }
+  ZODIAC_ORDER.forEach(z => { if (zMiss[z] === null) zMiss[z] = N; });
+  for (let i = 0; i < 10; i++) if (tMiss[i] === null) tMiss[i] = N;
+  Object.keys(wMiss).forEach(k => { if (wMiss[k] === null) wMiss[k] = N; });
+
+  const zList = ZODIAC_ORDER.map(z => ({ key: z, name: ZODIAC_SIMP[z] || z, miss: zMiss[z] })).sort((a,b) => b.miss - a.miss);
+  const tList = [0,1,2,3,4,5,6,7,8,9].map(t => ({ key: t, name: t + '尾', miss: tMiss[t] })).sort((a,b) => b.miss - a.miss);
+  const wList = [
+    { key: 'red', name: '红波', miss: wMiss.red },
+    { key: 'blue', name: '蓝波', miss: wMiss.blue },
+    { key: 'green', name: '绿波', miss: wMiss.green }
+  ].sort((a,b) => b.miss - a.miss);
+
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">重肖遗漏<span class="miss-desc">连续两期特肖相同 · 共 ${N} 期</span></div>
+      <div class="repeat-grid cols-12">
+        ${zList.map(e => `<div class="repeat-cell ${missHeatCls(e.miss, N)}">
+          <div class="rc-name">${e.name}</div>
+          <div class="rc-val">${e.miss}</div>
+          <div class="rc-unit">期未重</div>
+          <button class="c-detail" data-type="repeat_zodiac" data-key="${e.key}">详情</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="miss-section">
+      <div class="miss-section-title">重尾遗漏<span class="miss-desc">连续两期特尾相同</span></div>
+      <div class="repeat-grid cols-10">
+        ${tList.map(e => `<div class="repeat-cell ${missHeatCls(e.miss, N)}">
+          <div class="rc-name">${e.name}</div>
+          <div class="rc-val">${e.miss}</div>
+          <div class="rc-unit">期未重</div>
+          <button class="c-detail" data-type="repeat_tail" data-key="${e.key}">详情</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="miss-section">
+      <div class="miss-section-title">重波色遗漏<span class="miss-desc">连续两期特波色相同</span></div>
+      <div class="repeat-grid cols-3">
+        ${wList.map(e => `<div class="repeat-cell ${missHeatCls(e.miss, N)}">
+          <div class="rc-name">${e.name}</div>
+          <div class="rc-val">${e.miss}</div>
+          <div class="rc-unit">期未重</div>
+          <button class="c-detail" data-type="repeat_wave" data-key="${e.key}">详情</button>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSpecialNumberMiss() {
+  const records = state.historyRecords || [];
+  const N = records.length;
+  const miss = {};
+  for (let n = 1; n <= 49; n++) miss[n] = null;
+  records.forEach((r, idx) => {
+    const cs = extractCodes(r);
+    if (cs.length < 7) return;
+    const sp = cs[6];
+    if (sp >= 1 && sp <= 49 && miss[sp] === null) miss[sp] = idx;
   });
+  for (let n = 1; n <= 49; n++) if (miss[n] === null) miss[n] = N;
+
+  const maxMiss = Math.max(...Object.values(miss));
+  missSheetBody.innerHTML = `<div class="miss-content">
+    <div class="miss-section">
+      <div class="miss-section-title">特码遗漏<span class="miss-desc">1-49 距上次开出 · 共 ${N} 期</span></div>
+      <div class="smiss-grid">
+        ${Array.from({length: 49}, (_, i) => i + 1).map(n => {
+          const m = miss[n];
+          const w = NUM_TO_WAVE[n] || 'red';
+          const cls = m >= maxMiss * 0.85 ? 'cold' : (m <= 3 ? 'hot' : '');
+          return `<div class="smiss-cell ${cls}">
+            <span class="sn ${w}">${pad2(n)}</span>
+            <span class="sm">${m}<small>期</small></span>
+            <button class="c-detail" data-type="special" data-key="${n}">详情</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
 }
 
-function getHelperMatchedNumbers() {
-  const results = [];
-  for (let n = 1; n <= 49; n++) {
-    if (matchNum(n, state.helper.selected)) {
-      results.push({ n, wave: NUM_TO_WAVE[n] });
+function renderMissSheet() {
+  const data = state.missData;
+  if (!data) {
+    missSheetBody.innerHTML = '<div class="state-box"><div class="spinner"></div><span>计算中…</span></div>';
+    return;
+  }
+  missTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.missTab));
+  missSheetSub.textContent = `共 ${data.total} 期`;
+  const tab = state.missTab;
+  if (tab === 'zodiac') renderZodiacMiss(data);
+  else if (tab === 'wave') renderWaveMiss(data);
+  else if (tab === 'head') renderHeadMiss(data);
+  else if (tab === 'tail') renderTailMiss(data);
+  else if (tab === 'repeat') renderRepeatMiss();
+  else if (tab === 'special') renderSpecialNumberMiss();
+}
+
+/* ================= 遗漏详情（通用） ================= */
+const MISS_DETAIL_TYPES = {
+  zodiac: {
+    label: z => (ZODIAC_SIMP[z] || z) + ' · 遗漏详情',
+    match: (r, key) => specialZodiacOf(r) === key,
+    recordLabel: r => specialZodiacOf(r) ? (ZODIAC_SIMP[specialZodiacOf(r)] || specialZodiacOf(r)) : ''
+  },
+  wave: {
+    label: w => (WAVE_CN[w] || w) + ' · 遗漏详情',
+    match: (r, key) => specialWaveOf(r) === key,
+    recordLabel: r => { const w = specialWaveOf(r); return w ? WAVE_CN[w] : ''; }
+  },
+  head: {
+    label: h => h + '头 · 遗漏详情',
+    match: (r, key) => specialHeadOf(r) === Number(key),
+    recordLabel: r => { const h = specialHeadOf(r); return h == null ? '' : h + '头'; }
+  },
+  tail: {
+    label: t => t + '尾 · 遗漏详情',
+    match: (r, key) => specialTailOf(r) === Number(key),
+    recordLabel: r => { const t = specialTailOf(r); return t == null ? '' : t + '尾'; }
+  },
+  special: {
+    label: n => '特码 ' + pad2(n) + ' · 遗漏详情',
+    match: (r, key) => specialNumberCode(r) === Number(key),
+    recordLabel: r => { const n = specialNumberCode(r); return n == null ? '' : pad2(n); }
+  },
+  repeat_zodiac: {
+    label: z => '重肖 ' + (ZODIAC_SIMP[z] || z) + ' · 遗漏详情',
+    match: (r, key, prev) => prev && specialZodiacOf(r) === key && specialZodiacOf(prev) === key,
+    recordLabel: r => specialZodiacOf(r) ? (ZODIAC_SIMP[specialZodiacOf(r)] || specialZodiacOf(r)) : ''
+  },
+  repeat_tail: {
+    label: t => '重尾 ' + t + '尾 · 遗漏详情',
+    match: (r, key, prev) => prev && specialTailOf(r) === Number(key) && specialTailOf(prev) === Number(key),
+    recordLabel: r => { const t = specialTailOf(r); return t == null ? '' : t + '尾'; }
+  },
+  repeat_wave: {
+    label: w => '重波 ' + (WAVE_CN[w] || w) + ' · 遗漏详情',
+    match: (r, key, prev) => prev && specialWaveOf(r) === key && specialWaveOf(prev) === key,
+    recordLabel: r => { const w = specialWaveOf(r); return w ? WAVE_CN[w] : ''; }
+  }
+};
+
+function openMissDetail(type, key) {
+  state.missDetail = { type, key: String(key) };
+  zodiacDetailSheet.classList.add('open');
+  renderMissDetail();
+}
+
+function renderMissDetail() {
+  const md = state.missDetail;
+  if (!md) return;
+  const cfg = MISS_DETAIL_TYPES[md.type];
+  if (!cfg) return;
+  const records = state.historyRecords || [];
+  const total = records.length;
+
+  document.getElementById('zodiacDetailTitle').textContent = cfg.label(md.key);
+  document.getElementById('zodiacDetailSub').textContent = `共 ${total} 期`;
+
+  // 命中位置
+  const hits = [];
+  for (let i = 0; i < total; i++) {
+    const prev = records[i + 1] || null;
+    if (cfg.match(records[i], md.key, prev)) {
+      hits.push({
+        idx: i,
+        expect: records[i].expect || '',
+        time: (records[i].openTime || '').slice(5, 16),
+        recLabel: cfg.recordLabel ? cfg.recordLabel(records[i]) : ''
+      });
     }
   }
-  return results;
+
+  const curMiss = hits.length ? hits[0].idx : total;
+
+  // 每次开出后的遗漏：
+  // 最新那次 = 当前遗漏（进行中）
+  // 其余 = 这次开出后到下一次开出前隔了多少期
+  const items = hits.map((o, j) => {
+    if (j === 0) {
+      return { ...o, gap: curMiss, ongoing: true };
+    }
+    const gap = hits[j].idx - hits[j - 1].idx - 1;
+    return { ...o, gap, ongoing: false };
+  });
+
+  const doneItems = items.filter(it => !it.ongoing);
+  const maxGap = doneItems.reduce((m, it) => Math.max(m, it.gap), 0);
+  doneItems.forEach(it => { it.isMax = it.gap === maxGap && maxGap > 0; });
+  const avgGap = doneItems.length
+    ? Math.round(doneItems.reduce((s, it) => s + it.gap, 0) / doneItems.length)
+    : 0;
+
+  document.getElementById('zodiacDetailSummary').innerHTML = `
+    <div class="zs-box"><div class="k">历史最久</div><div class="v red">${maxGap}</div></div>
+    <div class="zs-box"><div class="k">当前遗漏</div><div class="v gold">${curMiss}</div></div>
+    <div class="zs-box"><div class="k">平均遗漏</div><div class="v">${avgGap}</div></div>
+    <div class="zs-box"><div class="k">开出次数</div><div class="v">${hits.length}</div></div>
+  `;
+
+  const body = document.getElementById('zodiacDetailBody');
+  if (!items.length) {
+    body.innerHTML = '<div class="ms-empty">数据范围内暂无记录</div>';
+    return;
+  }
+  body.innerHTML = items.map(it => `
+    <div class="zmiss-item">
+      <span class="z-issue">${escapeHtml(it.expect)}</span>
+      <span class="z-miss">${it.ongoing ? '当前遗漏' : '开完后遗漏'} <b>${it.gap}</b> 期</span>
+      <span class="z-miss" style="min-width:auto;font-size:10.5px;">${escapeHtml(it.time)}</span>
+      ${it.isMax ? '<span class="z-badge max">历史最久</span>' : ''}
+      ${it.ongoing ? '<span class="z-badge cur">最近</span>' : ''}
+    </div>
+  `).join('');
 }
 
-function renderHelperResult() {
-  const hasSelection = state.helper.selected.size > 0;
-  // 未选择任何条件时，隐藏号码显示区域（含复制/清空按钮）
-  helperBodyEl.classList.toggle('is-empty', !hasSelection);
-  if (!hasSelection) {
-    helperResultBox.innerHTML = '';
+/* ================= 挑码助手 ================= */
+function getNumbersByFilter(groupName, item) {
+  if (groupName === '生肖') return ZODIAC_NUMBERS[item] || [];
+  if (groupName === '头数') {
+    const h = parseInt(item, 10);
+    const list = [];
+    for (let n = 1; n <= 49; n++) if (Math.floor(n / 10) === h) list.push(n);
+    return list;
+  }
+  if (groupName === '尾数') {
+    const t = parseInt(item, 10);
+    const list = [];
+    for (let n = 1; n <= 49; n++) if (n % 10 === t) list.push(n);
+    return list;
+  }
+  if (groupName === '波色') {
+    const map = { '紅波': 'red', '藍波': 'blue', '綠波': 'green' };
+    const w = map[item];
+    return w ? WAVE_NUMBERS[w] : [];
+  }
+  if (groupName === '波色组合') {
+    const list = [];
+    for (let n = 1; n <= 49; n++) if (numToWaveCombo(n) === item) list.push(n);
+    return list;
+  }
+  return [];
+}
+
+function computeHelperNumbers() {
+  const sel = state.helper.selected;
+  if (!sel.size) return [];
+  let result = null;
+  HELPER_GROUPS.forEach(group => {
+    const picked = group.items.filter(it => sel.has(group.name + '::' + it));
+    if (!picked.length) return;
+    const allowed = new Set();
+    picked.forEach(it => getNumbersByFilter(group.name, it).forEach(n => allowed.add(n)));
+    if (result === null) result = allowed;
+    else result = new Set([...result].filter(n => allowed.has(n)));
+  });
+  return result ? [...result].sort((a, b) => a - b) : [];
+}
+
+function renderHelper() {
+  helperGroupsEl.innerHTML = HELPER_GROUPS.map(group => `
+    <div class="helper-block">
+      <div class="helper-block-title">${group.name}</div>
+      <div class="helper-options">
+        ${group.items.map(it => {
+          const key = group.name + '::' + it;
+          const active = state.helper.selected.has(key) ? 'active' : '';
+          return `<button class="filter-btn ${active}" data-key="${escapeHtml(key)}">${escapeHtml(it)}</button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateHelperResult();
+}
+
+function updateHelperResult() {
+  const hasSel = state.helper.selected.size > 0;
+  helperBodyEl.classList.toggle('is-empty', !hasSel);
+  if (!hasSel) {
+    helperResultBox.innerHTML = '<div class="result-empty">请选择条件</div>';
     return;
   }
-
-  const results = getHelperMatchedNumbers();
-
-  if (!results.length) {
-    helperResultBox.innerHTML = '<div class="result-empty">没有符合条件的号码</div>';
+  const nums = computeHelperNumbers();
+  if (!nums.length) {
+    helperResultBox.innerHTML = '<div class="result-empty">无符合条件的号码</div>';
     return;
   }
-
-  helperResultBox.innerHTML = results.map(r => {
-    const cls = WAVE_CLASS[r.wave] || 'blue';
-    return `<div class="helper-num ${cls}">${pad2(r.n)}</div>`;
+  helperResultBox.innerHTML = nums.map(n => {
+    const w = NUM_TO_WAVE[n] || 'red';
+    return `<span class="helper-num ${w}">${pad2(n)}</span>`;
   }).join('');
 }
 
-function openHelper() {
-  initHelper();
-  renderHelperResult();
-  helperSheet.classList.add('open');
-}
-function closeHelper() {
-  helperSheet.classList.remove('open');
-}
-
-helperClose.addEventListener('click', closeHelper);
-helperSheet.addEventListener('click', e => { if (e.target === helperSheet) closeHelper(); });
-
-helperClearBtn.addEventListener('click', () => {
-  state.helper.selected.clear();
-  document.querySelectorAll('.filter-btn.active').forEach(b => b.classList.remove('active'));
-  renderHelperResult();
-  showToast('已清空筛选条件');
-});
-
-helperCopyBtn.addEventListener('click', async () => {
-  const results = getHelperMatchedNumbers();
-  if (!results.length) { showToast('没有可复制的号码'); return; }
-  const str = results.map(r => pad2(r.n)).join(',');
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(str);
-      showToast(`已复制 ${results.length} 个号码`);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = str;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(`已复制 ${results.length} 个号码`);
-    }
-  } catch (e) {
-    showToast('复制失败，请手动复制');
-  }
-});
-
-/* ================= 生成图片（重构版：截图 2 风格） ================= */
-async function generateHelperImage() {
-  const results = getHelperMatchedNumbers();
-  if (!results.length) { showToast('没有可生成的号码'); return; }
-
-  const btn = helperGenBtn;
-  btn.disabled = true;
-  const origText = btn.innerHTML;
-  btn.innerHTML = '生成中…';
-
-  try {
-    await new Promise(r => setTimeout(r, 50));
-    const dataURL = await drawHelperImage(results);
-    if (dataURL) {
-      currentGeneratedImage = dataURL;
-      previewImage.src = dataURL;
-      imageModal.classList.add('open');
-    }
-  } catch (e) {
-    console.error(e);
-    showToast('生成图片失败');
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = origText;
-  }
-}
-
-async function drawHelperImage(results) {
-  const SCALE = 4;
-  const BASE_W = 750;
-  const PADDING = 44;
-
-  // 期号
-  const latest = state.liuhe?.item;
-  const expectNum = latest?.expect || '----';
-
-  // 选中的条件（生肖 / 头数 / 尾数 / 波色）
-  const selectedZodiacs = [...state.helper.selected].filter(s => ZODIAC_ORDER.includes(s));
-  const selectedHeads   = [...state.helper.selected].filter(s => /^\d头$/.test(s));
-  const selectedTails   = [...state.helper.selected].filter(s => /^\d尾$/.test(s));
-  const selectedWaves  = [...state.helper.selected].filter(s => ['紅波','藍波','綠波'].includes(s));
-
-  const condLines = [];
-  if (selectedZodiacs.length > 0) {
-    condLines.push(`生肖：${selectedZodiacs.map(z => ZODIAC_SIMP[z] || z).join('/')}`);
-  }
-  if (selectedHeads.length > 0) {
-    condLines.push(`头数：${selectedHeads.join('/')}`);
-  }
-  if (selectedTails.length > 0) {
-    condLines.push(`尾数：${selectedTails.join('/')}`);
-  }
-  if (selectedWaves.length > 0) {
-    condLines.push(`波色：${selectedWaves.map(w => w.replace('紅','红').replace('藍','蓝').replace('綠','绿')).join('/')}`);
-  }
-
-  // 布局计算
-  const BALL_R = 26;
-  const GAP = 20;
-  const PER_ROW = 10;
-  const ROW_H = BALL_R * 2 + GAP;
-
-  const rows = Math.ceil(results.length / PER_ROW);
-  const cardW = BASE_W - PADDING * 2;
-
-  // 动态计算高度
-  let H = 44 + 40; // padding + title
-  H += 40; // 熊猫控组标签
-  H += 50; // 期号
-  H += condLines.length > 0 ? condLines.length * 45 : 15; // 条件行
-  H += 40; // 间距
-  H += rows * ROW_H;
-  H += 44; // 底部padding
-
+function generateHelperImage() {
+  const nums = computeHelperNumbers();
+  if (!nums.length) { showToast('请先选择条件'); return null; }
+  const cols = 7;
+  const rows = Math.ceil(nums.length / cols);
+  const cell = 66, pad = 26, headH = 78;
+  const W = cols * cell + pad * 2;
+  const H = headH + rows * cell + pad;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const canvas = document.createElement('canvas');
-  canvas.width = BASE_W * SCALE;
-  canvas.height = H * SCALE;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
   const ctx = canvas.getContext('2d');
-  ctx.scale(SCALE, SCALE);
+  ctx.scale(dpr, dpr);
 
-  // 外层底色
-  ctx.fillStyle = '#f4f6fa';
-  ctx.fillRect(0, 0, BASE_W, H);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
 
-  // 主卡片
-  const cardX = PADDING, cardY = 44, cardH = H - 44 * 2;
-  drawRoundRect(ctx, cardX, cardY, cardW, cardH, 20, '#ffffff');
-  
-  // 绘制水印
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(cardX, cardY, cardW, cardH);
-  ctx.clip();
-  
-  ctx.font = '500 16px -apple-system, Arial';
-  ctx.fillStyle = 'rgba(0,0,0,0.06)'; // 极浅的水印
+  ctx.fillStyle = '#2a4d7c';
+  ctx.font = 'bold 22px -apple-system, "PingFang SC", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.translate(BASE_W / 2, H / 2);
-  ctx.rotate(-Math.PI / 6); // -30度
-  
-  const watermarkText = '寒武纪出品@XKM70';
-  const timeStr = new Date().toLocaleString();
-  for (let y = -H; y < H; y += 80) {
-    for (let x = -BASE_W; x < BASE_W; x += 280) {
-      ctx.fillText(`${watermarkText} (${timeStr})`, x, y);
-    }
-  }
-  ctx.restore();
+  ctx.fillText('挑码助手', W / 2, 34);
 
-  // 开始绘制内容
-  let cy = cardY + 60;
+  ctx.fillStyle = '#9096b0';
+  ctx.font = '12px -apple-system, "PingFang SC", sans-serif';
+  ctx.fillText(`共 ${nums.length} 个号码`, W / 2, 58);
 
-  // 主题标签“熊猫控组”
-  ctx.font = 'bold 13px -apple-system';
-  const tagText = '熊猫控组';
-  const tagW = ctx.measureText(tagText).width + 24;
-  drawRoundRect(ctx, BASE_W/2 - tagW/2, cy - 14, tagW, 28, 14, '#f0f4fc');
-  ctx.fillStyle = '#5a6a8a';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(tagText, BASE_W/2, cy);
-  cy += 45;
-
-  // 大标题
-  ctx.font = 'bold 36px -apple-system, "PingFang SC"';
-  ctx.fillStyle = '#111111';
-  ctx.fillText('挑码结果', BASE_W/2, cy);
-  cy += 50;
-
-  // 期号
-  ctx.font = 'bold 22px -apple-system, "PingFang SC"';
-  ctx.fillStyle = '#e89100'; // 橙黄
-  ctx.fillText(`期号：${expectNum}`, BASE_W/2, cy);
-  cy += 45;
-
-  // 条件行（生肖 / 头数 / 尾数 / 波色）
-  ctx.font = 'bold 22px -apple-system, "PingFang SC"';
-  ctx.fillStyle = '#1a4ab0'; // 蓝色
-  if (condLines.length > 0) {
-    condLines.forEach(line => {
-      ctx.fillText(line, BASE_W/2, cy);
-      cy += 45;
-    });
-  } else {
-    cy += 15;
-  }
-
-  // 号码球
-  const ballColors = {
-    red: '#e02b2b',
-    blue: '#2563eb',
-    green: '#16a34a'
-  };
-
-  results.forEach((r, i) => {
-    const row = Math.floor(i / PER_ROW);
-    const col = i % PER_ROW;
-    
-    // 计算当前行有几颗球
-    const rowCount = (row === rows - 1 && results.length % PER_ROW !== 0) 
-                     ? results.length % PER_ROW 
-                     : PER_ROW;
-    const rowTotalW = rowCount * (BALL_R * 2) + (rowCount - 1) * GAP;
-    const rowStartX = BASE_W / 2 - rowTotalW / 2;
-
-    const x = rowStartX + col * (BALL_R * 2 + GAP) + BALL_R;
-    const y = cy + row * ROW_H + BALL_R;
-
-    // 纯色圆
+  nums.forEach((n, i) => {
+    const col = i % cols, row = Math.floor(i / cols);
+    const cx = pad + col * cell + cell / 2;
+    const cy = headH + row * cell + cell / 2;
+    const r = 21;
+    const w = NUM_TO_WAVE[n] || 'red';
+    const g = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r);
+    if (w === 'red') { g.addColorStop(0, '#ff8a8a'); g.addColorStop(1, '#c01818'); }
+    else if (w === 'blue') { g.addColorStop(0, '#8fb8ff'); g.addColorStop(1, '#1848c0'); }
+    else { g.addColorStop(0, '#8af0b0'); g.addColorStop(1, '#0c7a3a'); }
     ctx.beginPath();
-    ctx.arc(x, y, BALL_R, 0, Math.PI * 2);
-    ctx.fillStyle = ballColors[r.wave] || ballColors.blue;
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = g;
     ctx.fill();
-
-    // 白字
-    ctx.font = 'bold 20px -apple-system, Arial';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(pad2(r.n), x, y + 1);
+    ctx.font = 'bold 16px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(pad2(n), cx, cy + 1);
   });
 
   return canvas.toDataURL('image/png');
 }
 
-function roundRectPath(ctx, x, y, w, h, r) {
-  // 关键修复：防止圆角过大导致溢出错乱
-  r = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+/* ================= 平特推测 ================= */
+const PT = { predict: 7, min: 1, max: 12, schemes: 3, recent: 50 };
+
+function ptExtractZodiacs(r) {
+  const zs = String(r.zodiac || '').split(',').map(s => s.trim());
+  return zs.map(z => { const i = ZODIAC_INDEX[z]; return i === undefined ? null : i; });
 }
 
-function drawRoundRect(ctx, x, y, w, h, r, fill) {
-  ctx.beginPath();
-  roundRectPath(ctx, x, y, w, h, r);
-  ctx.fillStyle = fill;
-  ctx.fill();
+function ptCandidates(prevIdx7, includeSpecial) {
+  const base = includeSpecial ? prevIdx7 : prevIdx7.slice(0, 6);
+  const set = new Set();
+  base.forEach(idx => {
+    if (idx === null) return;
+    for (let k = 1; k <= 6; k++) set.add((idx + k) % 12);
+  });
+  return [...set];
 }
 
-helperGenBtn.addEventListener('click', generateHelperImage);
+function ptPredict(prevIdx7, X, includeSpecial, scheme) {
+  const pool = ptCandidates(prevIdx7, includeSpecial);
+  const start = (scheme - 1) % 12;
+  const sorted = pool.slice().sort((a, b) => ((a - start + 12) % 12) - ((b - start + 12) % 12));
+  const picked = sorted.slice(0, Math.min(X, sorted.length));
+  return picked.map(i => ZODIAC_BY_INDEX[i]);
+}
 
-imageCancel.addEventListener('click', () => {
-  imageModal.classList.remove('open');
-});
-imageModal.addEventListener('click', e => {
-  if (e.target === imageModal) imageModal.classList.remove('open');
-});
+function initPingte() {
+  const segP = document.getElementById('ptSegPredict');
+  if (!segP) return;
+  segP.innerHTML = [1,2,3,4,5,6,7].map(n =>
+    `<button class="pt-sbtn ${n === PT.predict ? 'active' : ''}" data-predict="${n}">${n}</button>`
+  ).join('');
+  const selMin = document.getElementById('ptSelMin');
+  const selMax = document.getElementById('ptSelMax');
+  const opts = Array.from({length: 13}, (_, i) => i);
+  selMin.innerHTML = opts.map(n => `<option value="${n}" ${n === PT.min ? 'selected' : ''}>${n}</option>`).join('');
+  selMax.innerHTML = opts.map(n => `<option value="${n}" ${n === PT.max ? 'selected' : ''}>${n}</option>`).join('');
+  document.getElementById('ptSegSchemes').innerHTML = [1,2,3,4,5,6].map(n =>
+    `<button class="pt-sbtn ${n === PT.schemes ? 'active' : ''}" data-schemes="${n}">${n}</button>`
+  ).join('');
+  document.getElementById('ptSegRecent').innerHTML = [30,50,100,200].map(n =>
+    `<button class="pt-sbtn ${n === PT.recent ? 'active' : ''}" data-recent="${n}">${n}</button>`
+  ).join('');
+}
 
-imageDownload.addEventListener('click', () => {
-  if (!currentGeneratedImage) { showToast('图片生成中，请稍后'); return; }
-  try {
-    const a = document.createElement('a');
-    a.href = currentGeneratedImage;
-    a.download = `熊猫控组_${Date.now()}.png`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    showToast('已开始下载，如无反应请长按图片保存');
-  } catch (e) {
-    showToast('下载失败，请长按图片保存到相册');
+function ptRun() {
+  const records = state.historyRecords;
+  const errEl = document.getElementById('ptError');
+  const progWrap = document.getElementById('ptProgWrap');
+  const fill = document.getElementById('ptFill');
+  const text = document.getElementById('ptText');
+  const resultEl = document.getElementById('ptResult');
+  errEl.classList.add('hidden');
+  if (!records || records.length < 30) {
+    errEl.textContent = '历史数据不足，无法测算。';
+    errEl.classList.remove('hidden');
+    return;
   }
-});
+  progWrap.classList.remove('hidden');
+  fill.style.width = '0%';
+  text.textContent = '准备中…';
+  resultEl.classList.add('hidden');
 
-/* ================= 数据加载 ================= */
-async function ensureAllData() {
-  if (state.missData) { renderKillSummary(); return state.missData; }
+  const X = PT.predict, minHit = PT.min, maxHit = PT.max;
+  const schemes = PT.schemes;
+  const recentN = Math.min(PT.recent, records.length - 1);
+  const includeSpecial = X >= 7;
+
+  const results = [];
+
+  const finish = () => {
+    fill.style.width = '100%';
+    text.textContent = '测算完成';
+    const best = results.slice().sort((a, b) => b.rate - a.rate)[0];
+    document.getElementById('ptSummary').innerHTML = `
+      <div class="pt-grid">
+        <div class="pt-box"><div class="k">最优方案</div><div class="v v-blue">方案 ${best.scheme}</div></div>
+        <div class="pt-box"><div class="k">命中率</div><div class="v v-green">${best.rate}%</div></div>
+        <div class="pt-box"><div class="k">命中次数</div><div class="v v-orange">${best.hits}</div></div>
+        <div class="pt-box"><div class="k">验证期数</div><div class="v">${best.tested}</div></div>
+      </div>
+      <div class="pt-note">预测 <b>${X}</b> 个肖，目标命中范围 <b>${minHit} ~ ${maxHit}</b>。</div>
+    `;
+
+    const latest = records[0];
+    const latestZ = ptExtractZodiacs(latest);
+    const nextPred = ptPredict(latestZ, X, includeSpecial, best.scheme);
+    document.getElementById('ptNext').innerHTML = `
+      <div class="pt-note">基于第 <b>${latest.expect || '—'}</b> 期数据，按最优方案推算下期预测。</div>
+      <div class="pt-pills">
+        ${nextPred.map(z => `<span class="pt-pill">${ZODIAC_SIMP[z] || z}</span>`).join('')}
+      </div>
+    `;
+
+    document.getElementById('ptDetail').innerHTML = best.details.slice(0, 50).map(d => `
+      <div class="pt-item">
+        <div class="pt-ihead">
+          <span class="pt-iexp">第 ${escapeHtml(d.expect)} 期</span>
+          <span class="pt-badge ${d.ok ? 'b-green' : 'b-red'}">${d.ok ? '命中' : '未中'} · ${d.hitCount}</span>
+        </div>
+        <div class="pt-line">预测：${d.pred.map(z => ZODIAC_SIMP[z] || z).join(' ')}</div>
+      </div>
+    `).join('');
+
+    resultEl.classList.remove('hidden');
+  };
+
+  const step = () => {
+    const s = results.length + 1;
+    if (s > schemes) { finish(); return; }
+    let hits = 0, tested = 0;
+    const dList = [];
+    for (let i = 0; i < recentN; i++) {
+      const cur = records[i], prev = records[i + 1];
+      const prevZ = ptExtractZodiacs(prev);
+      const curZ = ptExtractZodiacs(cur);
+      if (prevZ.length < 7 || curZ.length < 7) continue;
+      const pred = ptPredict(prevZ, X, includeSpecial, s);
+      const flat = new Set(curZ.slice(0, 6).filter(x => x !== null));
+      const hitCount = pred.filter(z => {
+        const idx = ZODIAC_INDEX[z];
+        return idx !== undefined && flat.has(idx);
+      }).length;
+      const ok = hitCount >= minHit && hitCount <= maxHit;
+      if (ok) hits++;
+      tested++;
+      dList.push({ expect: cur.expect || '', pred, hitCount, ok });
+    }
+    results.push({ scheme: s, hits, tested, rate: tested ? Math.round(hits / tested * 100) : 0, details: dList });
+    fill.style.width = Math.round(s / schemes * 100) + '%';
+    text.textContent = `方案 ${s}/${schemes} 完成…`;
+    setTimeout(step, 16);
+  };
+  step();
+}
+
+/* ================= 初始化与事件绑定 ================= */
+async function loadAllData() {
   if (allDataPromise) return allDataPromise;
-  state.missLoading = true;
-  renderKillSummary();
   allDataPromise = (async () => {
     try {
-      const { records, isDemo } = await loadHistoryData();
-      const recent = records.slice(0, MISS_TARGET);
-      state.missData = { ...computeSpecialMissing(recent), isDemo };
-      state.backtest = computeBacktest(records);
-      if (isDemo) state.backtest.tested += ' · 示例';
+      const [liuhe, history] = await Promise.all([fetchLiuhe(), loadHistoryData()]);
+      state.liuhe = liuhe;
+      state.historyRecords = history.records;
+      state.historyIsDemo = history.isDemo;
+      state.missData = computeSpecialMissing(history.records);
+      computeAllBacktests();
+      renderLiuhe();
       renderKillSummary();
-      return state.missData;
     } catch (e) {
-      console.error('[统计] 失败：', e);
-      killSummaryBody.innerHTML = '<div class="ms-empty">计算失败，稍后再试</div>';
-      return null;
-    } finally {
-      state.missLoading = false;
-      allDataPromise = null;
+      console.error(e);
+      state.liuhe = await fetchLiuhe();
+      renderLiuhe();
     }
   })();
   return allDataPromise;
 }
 
-/* ================= 加载 ================= */
-function showLoading(target) {
-  target.innerHTML = `<div class="state-box"><div class="spinner"></div><span>加载中…</span></div>`;
-}
-async function loadTab(key) {
-  if (key === 'user') return;
-  if (state.loadingTab[key]) return;
-  state.loadingTab[key] = true;
-  try {
-    if (key === 'liuhe') {
-      if (!state.liuhe) {
-        showLoading(liuheBalls);
-        state.liuhe = await fetchLiuhe();
-      }
-      renderLiuhe();
-      setTimeout(() => ensureAllData(), 150);
+function initPagination() {
+  let idx = 0;
+  const switchTo = (i) => {
+    if (i < 0 || i >= TOTAL) return;
+    idx = i;
+    panes.forEach(p => p.classList.toggle('active', p.dataset.pane === KEYS[i]));
+    buttons.forEach((b, j) => b.classList.toggle('active', j === i));
+    const activeBtn = buttons[i];
+    if (activeBtn) {
+      slider.style.width = activeBtn.offsetWidth + 'px';
+      slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
     }
-  } catch (err) {
-    console.error('loadTab error:', err);
-  } finally {
-    state.loadingTab[key] = false;
-  }
-}
-
-/* ================= 页面切换 ================= */
-function showPane(key) {
-  panes.forEach(p => p.classList.toggle('active', p.dataset.pane === key));
-}
-function updateActionsVisibility() {
-  floating.classList.toggle('hidden', state.tab !== 'liuhe');
-}
-
-/* ================= 底部导航 ================= */
-let progress = 0;
-let btnRects = [];
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const lerp = (a, b, t) => a + (b - a) * t;
-
-function measure() {
-  const pr = pagination.getBoundingClientRect();
-  btnRects = buttons.map(b => {
-    const r = b.getBoundingClientRect();
-    return { left: r.left - pr.left, width: r.width };
-  });
-  const r0 = buttons[0].getBoundingClientRect();
-  slider.style.top = `${r0.top - pr.top}px`;
-  slider.style.height = `${r0.height}px`;
-  renderSlider(false);
-}
-function renderSlider(animate) {
-  const sp = Math.max(0, Math.min(TOTAL - 1, progress));
-  const i0 = Math.floor(sp);
-  const i1 = Math.min(i0 + 1, TOTAL - 1);
-  const t = sp - i0;
-  if (btnRects.length) {
-    const left  = lerp(btnRects[i0].left,  btnRects[i1].left,  t);
-    const width = lerp(btnRects[i0].width, btnRects[i1].width, t);
-    slider.style.transition = animate ? `transform .5s ${EASE}, width .5s ${EASE}` : 'none';
-    slider.style.transform = `translateX(${left}px)`;
-    slider.style.width = `${width}px`;
-  }
-}
-function selectIndex(index, animate = true) {
-  index = Math.max(0, Math.min(TOTAL - 1, index));
-  progress = index;
-  renderSlider(animate);
-  const key = KEYS[index];
-  const changed = state.tab !== key;
-  state.tab = key;
-  showPane(key);
-  updateActionsVisibility();
-  buttons.forEach((b, i) => b.classList.toggle('active', i === index));
-  if (key !== 'user' && (changed || !isLoaded(key))) loadTab(key);
-}
-function isLoaded(key) { if (key === 'liuhe') return !!state.liuhe; return true; }
-
-let drag = null;
-pagination.addEventListener('pointerdown', e => {
-  if (e.button !== undefined && e.button !== 0) return;
-  if (drag) return;
-  const btn = e.target.closest('button');
-  drag = {
-    startX: e.clientX, startY: e.clientY,
-    startProgress: progress, startTime: performance.now(),
-    pointerId: e.pointerId, moved: false,
-    buttonIndex: btn ? buttons.indexOf(btn) : -1
+    floating.classList.toggle('hidden', KEYS[i] !== 'liuhe');
   };
-  window.addEventListener('pointermove', onMove);
-  window.addEventListener('pointerup', onUp);
-  window.addEventListener('pointercancel', onUp);
-});
-function onMove(e) {
-  if (!drag || e.pointerId !== drag.pointerId) return;
-  const dx = e.clientX - drag.startX;
-  const dy = e.clientY - drag.startY;
-  if (!drag.moved) {
-    if (Math.abs(dx) < 6) return;
-    if (Math.abs(dy) > Math.abs(dx) * 1.4) return;
-    drag.moved = true;
-  }
-  if (e.cancelable) e.preventDefault();
-  const unit = pagination.clientWidth / TOTAL;
-  let p = drag.startProgress + dx / unit;
-  if (p < 0) p *= 0.32;
-  else if (p > TOTAL - 1) p = (TOTAL - 1) + (p - (TOTAL - 1)) * 0.32;
-  progress = p;
-  renderSlider(false);
-}
-function onUp(e) {
-  if (!drag || e.pointerId !== drag.pointerId) return;
-  const d = drag;
-  drag = null;
-  window.removeEventListener('pointermove', onMove);
-  window.removeEventListener('pointerup', onUp);
-  window.removeEventListener('pointercancel', onUp);
-  if (!d.moved) {
-    if (d.buttonIndex >= 0) selectIndex(d.buttonIndex, true);
-    return;
-  }
-  const dt = Math.max(performance.now() - d.startTime, 1);
-  const velocity = (progress - d.startProgress) / dt;
-  let target;
-  const vT = 0.0012;
-  if (velocity > vT) target = Math.ceil(progress);
-  else if (velocity < -vT) target = Math.floor(progress);
-  else target = Math.round(progress);
-  selectIndex(target, true);
-}
-buttons.forEach(btn => btn.addEventListener('click', e => e.preventDefault()));
 
-/* ================= 杀号 Tab ================= */
-killTabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.killTab = btn.dataset.tab;
-    killTabBtns.forEach(b => b.classList.toggle('active', b === btn));
-    if (state.missData) renderKillSummary();
-    else ensureAllData();
+  buttons.forEach((b, i) => b.addEventListener('click', () => switchTo(i)));
+  setTimeout(() => switchTo(0), 30);
+  window.addEventListener('resize', () => {
+    const activeBtn = buttons[idx];
+    if (activeBtn) {
+      slider.style.width = activeBtn.offsetWidth + 'px';
+      slider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    }
   });
-});
 
-msMore.addEventListener('click', () => {
-  if (state.killTab === 'zodiac') openBacktestPanel();
-  else openMissSheet();
-});
+  let touchX = 0, touchY = 0, touching = false;
+  const stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', e => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+    touching = true;
+  }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (!touching) return;
+    touching = false;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && idx < TOTAL - 1) switchTo(idx + 1);
+      else if (dx > 0 && idx > 0) switchTo(idx - 1);
+    }
+  }, { passive: true });
+}
 
-killSummaryBody.addEventListener('click', e => {
-  const item = e.target.closest('.bt-item[data-rule]');
-  if (item) openRuleDetail(item.dataset.rule);
-});
+function bindEvents() {
+  initPagination();
 
-backtestBody.addEventListener('click', e => {
-  const item = e.target.closest('.bt-full-item[data-rule]');
-  if (item) openRuleDetail(item.dataset.rule);
-});
-
-/* ================= 刷新 ================= */
-refreshBtn.addEventListener('click', async () => {
-  if (refreshBtn.classList.contains('spinning')) return;
-  refreshBtn.classList.add('spinning');
-  if (state.tab === 'liuhe') {
-    state.liuhe = null;
-    state.missData = null;
-    state.backtest = null;
+  refreshBtn.addEventListener('click', async () => {
+    refreshBtn.classList.add('spinning');
     clearHistoryCache();
-    await loadTab('liuhe');
-    showToast('已刷新开奖与杀号');
-  }
-  setTimeout(() => refreshBtn.classList.remove('spinning'), 600);
-});
+    allDataPromise = null;
+    state.backtests = {};
+    state.missData = null;
+    killSummaryBody.innerHTML = '<div class="ms-loading"><span class="mini-spin"></span>计算中…</div>';
+    liuheBalls.innerHTML = '<div class="state-box"><div class="spinner"></div><span>加载中…</span></div>';
+    await loadAllData();
+    setTimeout(() => refreshBtn.classList.remove('spinning'), 600);
+    showToast('已刷新');
+  });
 
-/* ================= 详情 ================= */
-function renderDetail() {
-  if (state.tab === 'liuhe' && state.liuhe) {
-    const item = state.liuhe.item;
-    const isDemo = state.liuhe.isDemo;
-    const codes   = String(item.openCode || '').split(',').map(s => s.trim()).filter(Boolean);
-    const zodiacs = String(item.zodiac   || '').split(',').map(s => s.trim());
-    const waves   = String(item.wave     || '').split(',').map(s => s.trim());
-    const last = codes.length - 1;
+  detailBtn.addEventListener('click', () => {
+    const d = state.liuhe;
+    if (!d) return;
+    const item = d.item;
     modalTitle.textContent = '开奖详情';
     detailRows.innerHTML = `
-      <div class="detail-row"><span class="label">彩种</span><span class="value">六合${isDemo ? '（示例）' : ''}</span></div>
-      <div class="detail-row"><span class="label">期号</span><span class="value">${item.expect || '--'}</span></div>
-      <div class="detail-row"><span class="label">开奖时间</span><span class="value">${item.openTime || '--'}</span></div>
-      <div class="detail-row"><span class="label">开奖号码</span><span class="value">${codes.join(' · ') || '--'}</span></div>
-      <div class="detail-row"><span class="label">波色</span><span class="value">${waves.map(w => WAVE_LABEL[w] || w).join(' · ') || '--'}</span></div>
-      <div class="detail-row"><span class="label">平码生肖</span><span class="value">${zodiacs.slice(0, last).join(' · ') || '--'}</span></div>
-      <div class="detail-row"><span class="label">特码生肖</span><span class="value">${zodiacs[last] || '--'}</span></div>
-      <div class="detail-row"><span class="label">数据来源</span><span class="value">${isDemo ? '示例数据' : 'macaujc.com'}</span></div>
+      <div class="detail-row"><span class="label">期号</span><span class="value">${escapeHtml(item.expect || '—')}</span></div>
+      <div class="detail-row"><span class="label">开奖时间</span><span class="value">${escapeHtml(item.openTime || '—')}</span></div>
+      <div class="detail-row"><span class="label">开奖号码</span><span class="value">${escapeHtml(item.openCode || '—')}</span></div>
+      <div class="detail-row"><span class="label">波色</span><span class="value">${escapeHtml(item.wave || '—')}</span></div>
+      <div class="detail-row"><span class="label">生肖</span><span class="value">${escapeHtml(item.zodiac || '—')}</span></div>
+      ${d.isDemo ? '<div class="detail-row"><span class="label">数据来源</span><span class="value">示例数据（接口异常）</span></div>' : ''}
     `;
-  } else {
-    modalTitle.textContent = '提示';
-    detailRows.innerHTML = '<div class="detail-row"><span class="value">暂无数据</span></div>';
-  }
-}
-detailBtn.addEventListener('click', () => {
-  renderDetail();
-  modal.classList.add('open');
-});
-modalClose.addEventListener('click', () => modal.classList.remove('open'));
-modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-
-/* ================= 历史 ================= */
-function updateYearNav() {
-  yearLabel.textContent = state.historyYear;
-  const cur = new Date().getFullYear();
-  yearPrev.disabled = state.historyYear <= MIN_YEAR;
-  yearNext.disabled = state.historyYear >= cur;
-}
-function historyItemHTML(item) {
-  const codes   = String(item.openCode || '').split(',').map(s => s.trim()).filter(Boolean);
-  const waves   = String(item.wave     || '').split(',').map(s => s.trim());
-  const zodiacs = String(item.zodiac   || '').split(',').map(s => s.trim());
-  if (!codes.length) return '';
-  const last = codes.length - 1;
-  const cells = codes.map((c, i) => {
-    const cls = WAVE_CLASS[waves[i]] || 'blue';
-    const special = i === last ? ' special' : '';
-    const z = zodiacs[i] || '';
-    return `<div class="h-cell${special}">
-      <div class="h-ball ${cls}${special}">${c}</div>
-      <div class="h-zodiac">${z}</div>
-    </div>`;
+    modal.classList.add('open');
   });
-  const left  = cells.slice(0, last).join('');
-  const right = cells[last] || '';
-  const dateStr = (item.openTime || '').slice(0, 10);
-  return `<div class="history-item">
-    <div class="history-item-head">
-      <span class="h-issue">第 ${item.expect || '--'} 期</span>
-      <span class="h-time">${dateStr}</span>
-    </div>
-    <div class="history-item-balls">
-      ${left}
-      <span class="h-divider">|</span>
-      ${right}
-    </div>
-  </div>`;
-}
-async function loadHistory() {
-  if (state.historyLoading) return;
-  state.historyLoading = true;
-  showLoading(historyBody);
-  const { list, isDemo } = await fetchHistory(state.historyYear);
-  if (!list.length) {
-    historyBody.innerHTML = `<div class="state-box"><span>${isDemo ? '数据加载失败，请检查网络或接口' : `${state.historyYear} 年暂无开奖数据`}</span></div>`;
-  } else {
-    const html = list.map(historyItemHTML).filter(Boolean).join('');
-    historyBody.innerHTML = html || '<div class="state-box"><span>暂无有效数据</span></div>';
-  }
-  state.historyLoading = false;
-}
-function openHistory() {
-  updateYearNav();
-  historySheet.classList.add('open');
-  loadHistory();
-}
-function closeHistory() { historySheet.classList.remove('open'); }
-historyClose.addEventListener('click', closeHistory);
-historySheet.addEventListener('click', e => { if (e.target === historySheet) closeHistory(); });
-yearPrev.addEventListener('click', () => {
-  if (state.historyYear <= MIN_YEAR) return;
-  state.historyYear--;
-  updateYearNav();
-  loadHistory();
-});
-yearNext.addEventListener('click', () => {
-  const cur = new Date().getFullYear();
-  if (state.historyYear >= cur) return;
-  state.historyYear++;
-  updateYearNav();
-  loadHistory();
-});
+  modalClose.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-/* ================= 遗漏面板 ================= */
-async function openMissSheet() {
-  missSheet.classList.add('open');
-  if (state.missData) { renderMissTab(); return; }
-  showLoading(missSheetBody);
-  missSheetSub.textContent = '统计中…';
-  const data = await ensureAllData();
-  if (data) {
-    missSheetSub.textContent = `最近 ${data.total} 期${data.isDemo ? ' · 示例' : ''}`;
-    renderMissTab();
-  } else {
-    missSheetBody.innerHTML = '<div class="state-box"><span>统计失败，请稍后重试</span></div>';
-    missSheetSub.textContent = '失败';
-  }
-}
-function closeMissSheet() { missSheet.classList.remove('open'); }
-missSheetClose.addEventListener('click', closeMissSheet);
-missSheet.addEventListener('click', e => { if (e.target === missSheet) closeMissSheet(); });
-missTabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
+  killTabs.addEventListener('click', e => {
+    const btn = e.target.closest('.kill-tab');
+    if (!btn) return;
+    state.killTab = btn.dataset.tab;
+    killTabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    renderKillSummary();
+  });
+
+  killSummaryBody.addEventListener('click', e => {
+    const item = e.target.closest('.bt-item');
+    if (!item) return;
+    openRuleSheet(state.killTab, item.dataset.rule);
+  });
+
+  msMore.addEventListener('click', () => {
+    backtestSheet.classList.add('open');
+    renderBacktestSheet();
+  });
+
+  backtestClose.addEventListener('click', () => backtestSheet.classList.remove('open'));
+  backtestSheet.addEventListener('click', e => { if (e.target === backtestSheet) backtestSheet.classList.remove('open'); });
+  backtestBody.addEventListener('click', e => {
+    const item = e.target.closest('.bt-full-item');
+    if (!item) return;
+    openRuleSheet(state.killTab, item.dataset.rule);
+  });
+
+  ruleClose.addEventListener('click', () => ruleSheet.classList.remove('open'));
+  ruleSheet.addEventListener('click', e => { if (e.target === ruleSheet) ruleSheet.classList.remove('open'); });
+  ruleYears.addEventListener('click', e => {
+    const btn = e.target.closest('.rule-year');
+    if (!btn) return;
+    state.currentRuleYear = btn.dataset.year;
+    renderRuleSheet();
+  });
+
+  missTabs.addEventListener('click', e => {
+    const btn = e.target.closest('.miss-tab');
+    if (!btn) return;
     state.missTab = btn.dataset.tab;
-    if (state.missData) renderMissTab();
-    else missTabBtns.forEach(b => b.classList.toggle('active', b === btn));
+    renderMissSheet();
   });
-});
-
-/* ================= 回测面板 ================= */
-async function openBacktestPanel() {
-  backtestSheet.classList.add('open');
-  if (state.backtest) { renderBacktestPanel(); return; }
-  backtestBody.innerHTML = '<div class="state-box"><span>回测中…</span></div>';
-  backtestSub.textContent = '统计中…';
-  const data = await ensureAllData();
-  if (data) renderBacktestPanel();
-  else {
-    backtestBody.innerHTML = '<div class="state-box"><span>回测失败</span></div>';
-    backtestSub.textContent = '失败';
-  }
-}
-function closeBacktestPanel() { backtestSheet.classList.remove('open'); }
-backtestClose.addEventListener('click', closeBacktestPanel);
-backtestSheet.addEventListener('click', e => { if (e.target === backtestSheet) closeBacktestPanel(); });
-
-detailRows.addEventListener('click', e => {
-  const btn = e.target.closest('.dev-detail-btn');
-  if (btn) {
-    modal.classList.remove('open');
-    setTimeout(openDevModal, 200);
-  }
-});
-
-/* ================= 用户菜单 ================= */
-userHero.addEventListener('click', openBindModal);
-document.querySelectorAll('.menu-item').forEach(el => {
-  el.addEventListener('click', () => {
-    const action = el.dataset.action;
-    if (action === 'bind') {
-      openBindModal();
-    } else if (action === 'history') {
-      openHistory();
-    } else if (action === 'miss') {
-      openMissSheet();
-    } else if (action === 'helper') {
-      openHelper();
-    } else if (action === 'about') {
-      modalTitle.textContent = '关于我们';
-      detailRows.innerHTML = `
-        <div class="detail-row"><span class="label">应用名称</span><span class="value">开奖中心</span></div>
-        <div class="detail-row"><span class="label">版本</span><span class="value">v1.0.0</span></div>
-        <div class="detail-row"><span class="label">数据来源</span><span class="value">公开接口</span></div>
-        <div class="detail-row">
-          <span class="label">开发人员</span>
-          <span class="value"><button class="dev-detail-btn" type="button">详细</button></span>
-        </div>
-        <div class="detail-row"><span class="label">说明</span><span class="value">仅提供开奖信息展示，不参与任何投注行为</span></div>
-      `;
-      modal.classList.add('open');
-    }
+  missSheetClose.addEventListener('click', () => missSheet.classList.remove('open'));
+  missSheet.addEventListener('click', e => { if (e.target === missSheet) missSheet.classList.remove('open'); });
+  missSheetBody.addEventListener('click', e => {
+    const btn = e.target.closest('.c-detail');
+    if (!btn) return;
+    openMissDetail(btn.dataset.type, btn.dataset.key);
   });
-});
 
-/* ================= 平特推测 ================= */
-const PT_ZODIACS = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
-const PT_TRAD = { '龙':'龍','马':'馬','鸡':'雞','猪':'豬' };
-const PT_SIMP = { '龍':'龙','馬':'马','雞':'鸡','豬':'猪' };
-const PT_INDEX = {};
-PT_ZODIACS.forEach((z, i) => PT_INDEX[z] = i);
+  zodiacDetailClose.addEventListener('click', () => zodiacDetailSheet.classList.remove('open'));
+  zodiacDetailSheet.addEventListener('click', e => { if (e.target === zodiacDetailSheet) zodiacDetailSheet.classList.remove('open'); });
 
-const PT_POP = new Uint8Array(4096);
-for (let i = 1; i < 4096; i++) PT_POP[i] = PT_POP[i >> 1] + (i & 1);
-
-const PT_SHIFT = Array.from({ length: 12 }, (_, z) =>
-  Array.from({ length: 7 }, (_, o) => 1 << ((z + o) % 12))
-);
-
-const ptPaddedCache = {};
-function ptPadded(predictCount) {
-  if (ptPaddedCache[predictCount]) return ptPaddedCache[predictCount];
-  const arr = new Uint16Array(4096);
-  for (let mask = 0; mask < 4096; mask++) {
-    let m = mask, cnt = PT_POP[m];
-    if (cnt < predictCount) {
-      for (let z = 0; z < 12; z++) {
-        if (!((m >> z) & 1)) {
-          m |= 1 << z; cnt++;
-          if (cnt === predictCount) break;
-        }
-      }
-    }
-    arr[mask] = m;
-  }
-  ptPaddedCache[predictCount] = arr;
-  return arr;
-}
-function ptMaskToZodiacs(mask) {
-  const out = [];
-  for (let z = 0; z < 12; z++) if ((mask >> z) & 1) out.push(PT_ZODIACS[z]);
-  return out;
-}
-function ptTrad(z) { return PT_TRAD[z] || z; }
-function ptTradList(list) { return list.map(ptTrad); }
-
-const ptState = {
-  predictCount: 5,
-  targetMin: 2,
-  targetMax: 3,
-  schemesCount: 2,
-  recentCount: 30,
-  running: false
-};
-const ptSleep = ms => new Promise(r => setTimeout(r, ms));
-const ptEl = id => document.getElementById(id);
-
-function ptBuildSeg(el, values, current, onSelect, fmt) {
-  el.innerHTML = '';
-  values.forEach(v => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pt-sbtn' + (v === current ? ' active' : '');
-    btn.textContent = fmt ? fmt(v) : v;
-    btn.onclick = () => {
-      if (ptState.running) return;
-      [...el.querySelectorAll('.pt-sbtn')].forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      onSelect(v);
-    };
-    el.appendChild(btn);
+  historyClose.addEventListener('click', () => historySheet.classList.remove('open'));
+  historySheet.addEventListener('click', e => { if (e.target === historySheet) historySheet.classList.remove('open'); });
+  yearPrev.addEventListener('click', () => {
+    if (state.historyYear > MIN_YEAR) { state.historyYear--; loadHistoryYear(); }
   });
-}
-
-function ptRefreshTargets() {
-  const X = ptState.predictCount;
-  const selMin = ptEl('ptSelMin');
-  const selMax = ptEl('ptSelMax');
-  const minOld = ptState.targetMin;
-  const maxOld = ptState.targetMax;
-  selMin.innerHTML = '';
-  selMax.innerHTML = '';
-  for (let y = 1; y <= X; y++) {
-    const o1 = document.createElement('option');
-    o1.value = y; o1.textContent = y + ' 个';
-    selMin.appendChild(o1);
-    const o2 = document.createElement('option');
-    o2.value = y; o2.textContent = y + ' 个';
-    selMax.appendChild(o2);
-  }
-  ptState.targetMin = Math.min(Math.max(1, minOld), X);
-  ptState.targetMax = Math.min(Math.max(ptState.targetMin, maxOld), X);
-  selMin.value = ptState.targetMin;
-  selMax.value = ptState.targetMax;
-  selMin.onchange = () => {
-    ptState.targetMin = parseInt(selMin.value, 10);
-    if (ptState.targetMax < ptState.targetMin) {
-      ptState.targetMax = ptState.targetMin;
-      selMax.value = ptState.targetMax;
-    }
-  };
-  selMax.onchange = () => {
-    ptState.targetMax = parseInt(selMax.value, 10);
-    if (ptState.targetMax < ptState.targetMin) {
-      ptState.targetMin = ptState.targetMax;
-      selMin.value = ptState.targetMin;
-    }
-  };
-}
-
-function initPingte() {
-  ptBuildSeg(ptEl('ptSegPredict'), [1,2,3,4,5,6,7], ptState.predictCount, v => {
-    ptState.predictCount = v;
-    ptRefreshTargets();
-  }, v => v + '肖');
-
-  ptBuildSeg(ptEl('ptSegSchemes'), [1,2,3,4], ptState.schemesCount, v => {
-    ptState.schemesCount = v;
-  }, v => v === 1 ? '不轮换' : v + '方案');
-
-  ptBuildSeg(ptEl('ptSegRecent'), [5,10,20,30,50,100], ptState.recentCount, v => {
-    ptState.recentCount = v;
-  }, v => '近' + v + '期');
-
-  ptRefreshTargets();
-  ptEl('ptRun').addEventListener('click', ptRun);
-}
-
-async function ptFetchRecords() {
-  const year = new Date().getFullYear();
-  let list = [];
-  try {
-    const cur = await fetchHistory(year);
-    list = cur.list.slice();
-    if (list.length < 120) {
-      const prev = await fetchHistory(year - 1);
-      list = prev.list.concat(list);
-    }
-  } catch (e) {}
-  let recs = ptParseRecords(list);
-  if (recs.length < 60) {
-    recs = ptParseRecords(generateDemoHistory(260));
-    if (recs.length < 10) throw new Error('历史数据获取失败，请稍后重试');
-  }
-  return recs;
-}
-
-function ptParseRecords(list) {
-  const arr = list.slice().sort((a, b) =>
-    String(a.expect || '').localeCompare(String(b.expect || ''))
-  );
-  const recs = [];
-  for (const item of arr) {
-    const zs = String(item.zodiac || '')
-      .split(',').map(s => s.trim()).filter(Boolean)
-      .map(z => PT_SIMP[z] || z);
-    if (zs.length !== 7) continue;
-    const ping = zs.slice(0, 6);
-    const special = zs[6];
-    let mask = 0;
-    ping.forEach(z => { if (PT_INDEX[z] !== undefined) mask |= 1 << PT_INDEX[z]; });
-    recs.push({ expect: item.expect, ping, special, mask });
-  }
-  return recs;
-}
-
-function ptBaseIndices(records, P) {
-  return records.map(rec => {
-    const bases = [];
-    for (let i = 0; i < Math.min(P, 6); i++) bases.push(PT_INDEX[rec.ping[i]] || 0);
-    if (P === 7) bases.push(PT_INDEX[rec.special] || 0);
-    return bases;
+  yearNext.addEventListener('click', () => {
+    const cur = new Date().getFullYear();
+    if (state.historyYear < cur) { state.historyYear++; loadHistoryYear(); }
   });
-}
-function ptPredMask(prevBases, offsets, padded) {
-  let raw = 0;
-  for (let j = 0; j < offsets.length; j++) raw |= PT_SHIFT[prevBases[j]][offsets[j]];
-  return padded[raw];
-}
-function ptOffsetsText(offsets) {
-  return offsets.map((o, i) => (i < 6 ? '平' + (i + 1) : '特肖') + '+' + o).join(' · ');
-}
-function ptEvalRotation(schemes, period, baseIdx, records, startIdx, recentCount, padded, targetMin, P) {
-  const m = schemes.length;
-  let bad = 0, good = 0, allHit = 0, maxHit = 0;
-  for (let t = 0; t < recentCount; t++) {
-    const i = startIdx + t;
-    const schemeIdx = Math.floor(t / period) % m;
-    const predMask = ptPredMask(baseIdx[i - 1], schemes[schemeIdx], padded);
-    const hit = PT_POP[predMask & records[i].mask];
-    if (hit < targetMin) bad++; else good++;
-    if (hit === P) allHit++;
-    if (hit > maxHit) maxHit = hit;
-  }
-  const score = -bad * 10000000 + allHit * 10000 + good * 100 + maxHit;
-  return { score, stats: { bad, good, allHit, maxHit } };
-}
 
-async function ptRun() {
-  if (ptState.running) return;
-  const runBtn = ptEl('ptRun');
-  const errBox = ptEl('ptError');
-  const progWrap = ptEl('ptProgWrap');
-  const fill = ptEl('ptFill');
-  const ptext = ptEl('ptText');
-  const result = ptEl('ptResult');
-
-  ptState.running = true;
-  runBtn.disabled = true;
-  runBtn.textContent = '测算中…';
-  errBox.classList.add('hidden');
-  result.classList.add('hidden');
-  progWrap.classList.remove('hidden');
-  fill.style.width = '0%';
-  ptext.textContent = '正在获取历史数据…';
-
-  try {
-    const records = await ptFetchRecords();
-    const P = ptState.predictCount;
-    const recentCount = ptState.recentCount;
-    if (records.length < recentCount + 2) {
-      throw new Error('有效数据不足，当前仅 ' + records.length + ' 期');
-    }
-    const startIdx = records.length - recentCount;
-    const targetMin = ptState.targetMin;
-    const mWanted = ptState.schemesCount;
-
-    const padded = ptPadded(P);
-    const baseIdx = ptBaseIndices(records, P);
-
-    const totalOffsets = Math.pow(6, P);
-    ptext.textContent = '正在穷举 ' + totalOffsets.toLocaleString() + ' 组偏移…';
-
-    const offsets = new Array(P).fill(1);
-    const topK = 20;
-    let top = [];
-    let done = 0;
-    const chunkSize = P >= 7 ? 2000 : P >= 6 ? 6000 : 15000;
-
-    function insertTop(item) {
-      if (top.length < topK) {
-        top.push(item);
-        top.sort((a, b) => b.score - a.score);
-        return;
+  userHero.addEventListener('click', openBindModal);
+  document.querySelectorAll('.menu-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const action = el.dataset.action;
+      if (action === 'bind') openBindModal();
+      else if (action === 'history') {
+        state.historyYear = new Date().getFullYear();
+        historySheet.classList.add('open');
+        loadHistoryYear();
+      } else if (action === 'miss') {
+        missSheet.classList.add('open');
+        renderMissSheet();
+      } else if (action === 'helper') {
+        helperSheet.classList.add('open');
+        renderHelper();
+      } else if (action === 'about') {
+        openDevModal();
       }
-      if (item.score <= top[top.length - 1].score) return;
-      top.pop();
-      top.push(item);
-      top.sort((a, b) => b.score - a.score);
-    }
+    });
+  });
 
-    while (done < totalOffsets) {
-      const chunkEnd = Math.min(totalOffsets, done + chunkSize);
-      for (let code = done; code < chunkEnd; code++) {
-        let v = code;
-        for (let j = 0; j < P; j++) {
-          offsets[j] = (v % 6) + 1;
-          v = Math.floor(v / 6);
-        }
-        let bad = 0, good = 0, allHit = 0, maxHit = 0;
-        for (let t = 0; t < recentCount; t++) {
-          const i = startIdx + t;
-          const predMask = ptPredMask(baseIdx[i - 1], offsets, padded);
-          const hit = PT_POP[predMask & records[i].mask];
-          if (hit < targetMin) bad++; else good++;
-          if (hit === P) allHit++;
-          if (hit > maxHit) maxHit = hit;
-        }
-        insertTop({ score: -bad * 10000000 + allHit * 10000 + good * 100 + maxHit,
-                    offsets: offsets.slice(), stats: { bad, good, allHit, maxHit } });
-      }
-      done = chunkEnd;
-      const pct = (done / totalOffsets * 100).toFixed(1);
-      fill.style.width = pct + '%';
-      ptext.textContent = '穷举偏移 ' + done.toLocaleString() + ' / ' + totalOffsets.toLocaleString() + ' (' + pct + '%)';
-      await ptSleep(0);
-    }
-
-    ptext.textContent = '正在搜索最佳轮换周期…';
-    fill.style.width = '100%';
-
-    let bestSchemes = null, bestPeriod = 1, bestStats = null, bestScore = -Infinity;
-
-    if (mWanted === 1) {
-      const off = top[0].offsets;
-      const r = ptEvalRotation([off], 1, baseIdx, records, startIdx, recentCount, padded, targetMin, P);
-      bestSchemes = [off]; bestPeriod = 1; bestStats = r.stats; bestScore = r.score;
-    } else {
-      const K = mWanted === 2 ? Math.min(10, top.length)
-              : mWanted === 3 ? Math.min(7, top.length)
-              : Math.min(6, top.length);
-      const candidates = top.slice(0, K).map(x => x.offsets);
-
-      function* perms(arr, len) {
-        const used = new Array(arr.length).fill(false);
-        const cur = [];
-        function* dfs() {
-          if (cur.length === len) { yield cur.slice(); return; }
-          for (let i = 0; i < arr.length; i++) {
-            if (!used[i]) {
-              used[i] = true; cur.push(arr[i]);
-              yield* dfs();
-              cur.pop(); used[i] = false;
-            }
-          }
-        }
-        yield* dfs();
-      }
-
-      let guard = 0;
-      for (const perm of perms(candidates, mWanted)) {
-        for (let period = 1; period <= 4; period++) {
-          const r = ptEvalRotation(perm, period, baseIdx, records, startIdx, recentCount, padded, targetMin, P);
-          if (r.score > bestScore) {
-            bestScore = r.score;
-            bestSchemes = perm.slice();
-            bestPeriod = period;
-            bestStats = r.stats;
-          }
-        }
-        if (++guard % 20 === 0) await ptSleep(0);
-      }
-    }
-
-    const actualM = bestSchemes.length;
-    const names = ['A', 'B', 'C', 'D'];
-    const nextIdx = Math.floor(recentCount / bestPeriod) % actualM;
-    const nextOffsets = bestSchemes[nextIdx];
-    const lastBases = baseIdx[baseIdx.length - 1];
-    const nextMask = ptPredMask(lastBases, nextOffsets, padded);
-    const nextZodiacs = ptTradList(ptMaskToZodiacs(nextMask));
-    const modeText = P + '中' + targetMin + (ptState.targetMax !== targetMin ? '~' + ptState.targetMax : '');
-    const isDemo = false;
-
-    let sum = '<div class="pt-grid">' +
-      '<div class="pt-box"><div class="k">模式</div><div class="v v-blue">' + modeText + '</div></div>' +
-      '<div class="pt-box"><div class="k">轮换方案</div><div class="v">' + (actualM === 1 ? '不轮换' : actualM + ' 方案') + '</div></div>' +
-      '<div class="pt-box"><div class="k">自动周期</div><div class="v">' + (actualM === 1 ? '固定' : bestPeriod + ' 期') + '</div></div>' +
-      '<div class="pt-box"><div class="k">近期期数</div><div class="v">' + recentCount + '</div></div>' +
-      '<div class="pt-box"><div class="k">断档</div><div class="v v-red">' + bestStats.bad + '</div></div>' +
-      '<div class="pt-box"><div class="k">达标</div><div class="v v-green">' + bestStats.good + '</div></div>' +
-      '<div class="pt-box"><div class="k">全中</div><div class="v v-orange">' + bestStats.allHit + '</div></div>' +
-      '<div class="pt-box"><div class="k">最高命中</div><div class="v">' + bestStats.maxHit + '</div></div>' +
-      '</div>';
-
-    if (actualM === 1) {
-      sum += '<div class="pt-note">固定偏移：' + ptOffsetsText(bestSchemes[0]) + '</div>';
-    } else {
-      bestSchemes.forEach((off, i) => {
-        sum += '<div class="pt-note">方案 ' + names[i] + '：' + ptOffsetsText(off) + '</div>';
-      });
-      let chain = 'A';
-      for (let i = 1; i < actualM; i++) chain += '→' + names[i];
-      sum += '<div class="pt-note">自动选定：每 ' + bestPeriod + ' 期切换一次，按 ' + chain + ' 循环。</div>';
-    }
-    ptEl('ptSummary').innerHTML = sum;
-
-    let nx = '<div class="pt-note">本期使用：<b>' + (actualM === 1 ? '固定方案' : '方案 ' + names[nextIdx]) + '</b>　周期位置：第 ' + (nextIdx + 1) + ' 个方案</div>';
-    nx += '<div class="pt-pills">' + nextZodiacs.map(z => '<span class="pt-pill">' + z + '</span>').join('') + '</div>';
-    nx += '<div class="pt-note">偏移规律：' + ptOffsetsText(nextOffsets) + '</div>';
-    ptEl('ptNext').innerHTML = nx;
-
-    const rows = [];
-    for (let t = recentCount - 1; t >= 0; t--) {
-      const i = startIdx + t;
-      const schemeIdx = Math.floor(t / bestPeriod) % actualM;
-      const offs = bestSchemes[schemeIdx];
-      const sname = actualM === 1 ? '固定' : names[schemeIdx];
-      const prevRec = records[i - 1];
-      const curRec = records[i];
-      const predMask = ptPredMask(baseIdx[i - 1], offs, padded);
-      const predZ = ptMaskToZodiacs(predMask);
-      const hitMask = predMask & curRec.mask;
-      const hitZ = ptMaskToZodiacs(hitMask);
-      const hitCount = hitZ.length;
-      const actualZ = ptMaskToZodiacs(curRec.mask);
-
-      let badge;
-      if (hitCount < targetMin) badge = '<span class="pt-badge b-red">断档 ' + hitCount + '</span>';
-      else if (hitCount === P) badge = '<span class="pt-badge b-orange">🔥 全中 ' + hitCount + '</span>';
-      else badge = '<span class="pt-badge b-green">达标 ' + hitCount + '</span>';
-
-      const predPills = predZ.map(z =>
-        '<span class="pt-pill sm' + (hitZ.indexOf(z) >= 0 ? ' hit' : '') + '">' + ptTrad(z) + '</span>'
-      ).join('');
-      const hitPills = hitZ.length
-        ? hitZ.map(z => '<span class="pt-pill sm hit">' + ptTrad(z) + '</span>').join('')
-        : '<span style="font-size:12px;color:var(--text-weak);">无</span>';
-
-      rows.push(
-        '<div class="pt-item">' +
-          '<div class="pt-ihead"><div class="pt-iexp">期号 ' + escapeHtml(curRec.expect || '') +
-          '　<span class="pt-badge b-gray">' + sname + '</span></div><div>' + badge + '</div></div>' +
-          '<div class="pt-line"><b>上期基准：</b>平[' + ptTradList(prevRec.ping).join(',') + '] 特[' + ptTrad(prevRec.special) + ']</div>' +
-          '<div class="pt-line"><b>应用偏移：</b>' + ptOffsetsText(offs) + '</div>' +
-          '<div class="pt-line"><b>本期预测：</b>' + predPills + '</div>' +
-          '<div class="pt-line"><b>实际平码生肖：</b>' + ptTradList(actualZ).join(' / ') + '</div>' +
-          '<div class="pt-line"><b>命中生肖：</b>' + hitPills + '　（共 ' + hitCount + ' 个）</div>' +
-        '</div>'
-      );
-    }
-    ptEl('ptDetail').innerHTML = rows.join('');
-    result.classList.remove('hidden');
-    if (tgApp && tgApp.HapticFeedback) {
-      try { tgApp.HapticFeedback.notificationOccurred('success'); } catch (e) {}
-    }
-  } catch (err) {
-    console.error('[平特] 失败：', err);
-    errBox.textContent = err && err.message ? err.message : '测算失败，请稍后重试';
-    errBox.classList.remove('hidden');
-  } finally {
-    ptState.running = false;
-    runBtn.disabled = false;
-    runBtn.textContent = '开始测算';
-    progWrap.classList.add('hidden');
-  }
-}
-
-/* ================= 初始化 ================= */
-window.addEventListener('load', () => {
-  if (tgApp) {
+  helperClose.addEventListener('click', () => helperSheet.classList.remove('open'));
+  helperSheet.addEventListener('click', e => { if (e.target === helperSheet) helperSheet.classList.remove('open'); });
+  helperGroupsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const key = btn.dataset.key;
+    if (state.helper.selected.has(key)) state.helper.selected.delete(key);
+    else state.helper.selected.add(key);
+    btn.classList.toggle('active');
+    updateHelperResult();
+  });
+  helperClearBtn.addEventListener('click', () => {
+    state.helper.selected.clear();
+    renderHelper();
+  });
+  helperCopyBtn.addEventListener('click', async () => {
+    const nums = computeHelperNumbers();
+    if (!nums.length) { showToast('暂无号码'); return; }
+    const text = nums.map(n => pad2(n)).join(' ');
     try {
-      tgApp.ready();
-      tgApp.expand();
-      if (tgApp.setHeaderColor) tgApp.setHeaderColor('#eef3fb');
-      if (tgApp.setBackgroundColor) tgApp.setBackgroundColor('#f8fafe');
-    } catch (e) {}
+      await navigator.clipboard.writeText(text);
+      showToast('已复制');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('已复制'); } catch (err) { showToast('复制失败'); }
+      ta.remove();
+    }
+  });
+  helperGenBtn.addEventListener('click', () => {
+    const url = generateHelperImage();
+    if (!url) return;
+    currentGeneratedImage = url;
+    previewImage.src = url;
+    imageModal.classList.add('open');
+  });
+  imageCancel.addEventListener('click', () => imageModal.classList.remove('open'));
+  imageModal.addEventListener('click', e => { if (e.target === imageModal) imageModal.classList.remove('open'); });
+  imageDownload.addEventListener('click', () => {
+    if (!currentGeneratedImage) return;
+    const a = document.createElement('a');
+    a.href = currentGeneratedImage;
+    a.download = '挑码助手.png';
+    a.click();
+    showToast('已保存');
+  });
+
+  initPingte();
+  document.getElementById('ptSegPredict').addEventListener('click', e => {
+    const btn = e.target.closest('.pt-sbtn');
+    if (!btn) return;
+    PT.predict = parseInt(btn.dataset.predict, 10);
+    document.querySelectorAll('#ptSegPredict .pt-sbtn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+  document.getElementById('ptSegSchemes').addEventListener('click', e => {
+    const btn = e.target.closest('.pt-sbtn');
+    if (!btn) return;
+    PT.schemes = parseInt(btn.dataset.schemes, 10);
+    document.querySelectorAll('#ptSegSchemes .pt-sbtn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+  document.getElementById('ptSegRecent').addEventListener('click', e => {
+    const btn = e.target.closest('.pt-sbtn');
+    if (!btn) return;
+    PT.recent = parseInt(btn.dataset.recent, 10);
+    document.querySelectorAll('#ptSegRecent .pt-sbtn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+  document.getElementById('ptSelMin').addEventListener('change', e => { PT.min = parseInt(e.target.value, 10); });
+  document.getElementById('ptSelMax').addEventListener('change', e => { PT.max = parseInt(e.target.value, 10); });
+  document.getElementById('ptRun').addEventListener('click', ptRun);
+}
+
+async function loadHistoryYear() {
+  const y = state.historyYear;
+  yearLabel.textContent = y + '年';
+  yearNext.disabled = y >= new Date().getFullYear();
+  yearPrev.disabled = y <= MIN_YEAR;
+  historyBody.innerHTML = '<div class="state-box"><div class="spinner"></div><span>加载中…</span></div>';
+  const res = await fetchHistory(y);
+  if (!res.list.length) {
+    historyBody.innerHTML = '<div class="ms-empty">该年份暂无数据</div>';
+    return;
+  }
+  historyBody.innerHTML = res.list.map(r => {
+    const cs = extractCodes(r);
+    const zs = String(r.zodiac || '').split(',').map(s => s.trim());
+    const ws = String(r.wave || '').split(',').map(s => s.trim());
+    const last = cs.length - 1;
+    const balls = cs.map((n, i) => {
+      const w = ws[i] || (n > 0 ? NUM_TO_WAVE[n] : 'red');
+      const z = zs[i] || '';
+      const sp = i === last;
+      return `<div class="h-cell ${sp ? 'special' : ''}">
+        <span class="h-ball ${w} ${sp ? 'special' : ''}">${n < 0 ? '--' : pad2(n)}</span>
+        <span class="h-zodiac">${escapeHtml(ZODIAC_SIMP[z] || z)}</span>
+      </div>`;
+    }).join('');
+    return `<div class="history-item">
+      <div class="history-item-head">
+        <span class="h-issue">第 ${escapeHtml(r.expect || '—')} 期</span>
+        <span class="h-time">${escapeHtml((r.openTime || '').slice(0, 16))}</span>
+      </div>
+      <div class="history-item-balls">${balls}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ================= 启动 ================= */
+function initApp() {
+  if (tgApp) {
+    try { tgApp.ready(); tgApp.expand(); } catch (e) {}
   }
   tgUser = readTGUser();
-  state.user = tgUser;
   applyUser(tgUser);
-  initPingte();
-  measure();
-  selectIndex(0, false);
-});
-window.addEventListener('resize', measure);
+  bindEvents();
+  loadAllData();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 </script>
 </body>
 </html>
