@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>开奖中心</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 <style>
   * { box-sizing: border-box; }
   :root {
@@ -250,7 +250,7 @@
   .bt-item:hover{background:rgba(58,107,255,.06);}
   .bt-item:active{transform:scale(.98);}
   .bt-row1{display:flex;align-items:center;gap:8px;width:100%;}
-  .bt-row2{display:flex;align-items:center;gap:6px;width:100%;margin-top:2px;}
+  .bt-row2{display:flex;align-items:center;gap:6px;width:100%;margin-top:2px;flex-wrap:wrap;}
   .bt-name{
     font-size:12px;font-weight:600;color:var(--text-main);
     min-width:94px;flex-shrink:0;
@@ -541,6 +541,75 @@
   .dev-sig::before{content:"“";font-size:20px;color:rgba(100,130,240,.4);margin-right:2px;vertical-align:-4px;font-weight:800;}
   .dev-sig::after{content:"”";font-size:20px;color:rgba(100,130,240,.4);margin-left:2px;vertical-align:-4px;font-weight:800;}
 
+  /* 开发者信息列表 */
+  .dev-info-list{
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;gap:8px;
+    margin:4px 0 16px;text-align:left;
+  }
+  .dev-info-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.05);
+    text-decoration:none;color:var(--text-main);
+    cursor:pointer;
+    transition:background .18s ease,transform .15s ease;
+  }
+  .dev-info-item:hover{background:rgba(58,107,255,.06);}
+  .dev-info-item:active{transform:scale(.98);}
+  .dev-info-label{font-size:12px;color:var(--text-weak);font-weight:600;letter-spacing:.5px;}
+  .dev-info-val{font-size:13px;font-weight:700;color:var(--text-main);display:inline-flex;align-items:center;gap:5px;}
+  .dev-channel-item .dev-info-val{color:#2AABEE;}
+  .tg-plane{flex:0 0 auto;display:block;}
+
+  /* 名片弹窗 */
+  .contact-card .dev-role::before{background:#2AABEE;box-shadow:0 0 6px rgba(42,171,238,.6);}
+  .contact-open-btn{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;height:44px;border-radius:999px;
+    background:linear-gradient(135deg,#2AABEE,#1c8fd0);
+    color:#fff;font-size:14px;font-weight:700;letter-spacing:.5px;
+    text-decoration:none;
+    box-shadow:0 6px 18px rgba(42,171,238,.35),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .18s ease,filter .18s ease;
+    margin-bottom:14px;
+  }
+  .contact-open-btn:active{transform:scale(.97);}
+  .contact-open-btn:hover{filter:brightness(1.05);}
+  .contact-open-btn .tg-plane{width:16px;height:16px;}
+
+  /* 错误隔断 */
+  .rule-fail-card{
+    margin:10px 16px 0;
+    padding:10px 14px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(58,107,255,.1),rgba(58,107,255,.04));
+    border:1px solid rgba(58,107,255,.22);
+    flex-shrink:0;
+  }
+  .rule-fail-title{
+    font-size:11px;font-weight:700;color:#3a5b9a;letter-spacing:.5px;margin-bottom:6px;
+  }
+  .rule-fail-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  }
+  .rule-fail-grid > div{
+    font-size:10.5px;color:#5a6280;text-align:center;
+    background:rgba(255,255,255,.55);border-radius:8px;padding:5px 2px;
+    line-height:1.3;
+  }
+  .rule-fail-grid b{display:block;font-size:14px;color:#2447c0;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;}
+  .d-failgap{
+    font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;
+    background:rgba(58,107,255,.12);color:#2447c0;white-space:nowrap;
+  }
+  .bt-failgap{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:rgba(58,107,255,.1);color:#2447c0;letter-spacing:.2px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+
   .toast{
     position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(12px);
     padding:11px 22px;border-radius:999px;
@@ -633,7 +702,6 @@
   .h-ball.green{background:radial-gradient(circle at 30% 25%,#8af0b0 0%,#16a34a 55%,#064a20 100%);box-shadow:0 2px 6px rgba(20,140,70,.28),inset 0 1px 2px rgba(255,255,255,.4);}
   .h-ball.special{outline:1.5px solid rgba(230,180,0,.8);outline-offset:1px;box-shadow:0 0 0 2px rgba(255,215,0,.1),0 2px 6px rgba(200,150,0,.3),inset 0 1px 2px rgba(255,255,255,.4);}
   .h-zodiac{font-size:9px;color:var(--text-weak);font-weight:600;line-height:1;letter-spacing:.3px;}
-  .h-divider{color:rgba(200,150,0,.5);font-weight:700;margin:0 2px;font-size:16px;align-self:flex-start;margin-top:6px;}
 
   .miss-tabs{
     display:flex;gap:4px;padding:10px 18px 12px;
@@ -752,7 +820,7 @@
   }
   .bt-full-kill .lbl{opacity:.7;font-weight:600;}
   .bt-full-meta{font-size:11px;color:var(--text-weak);margin-bottom:8px;letter-spacing:.3px;font-variant-numeric:tabular-nums;}
-  .bt-full-streak{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .bt-full-streak{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center;}
   .streak-item{
     font-size:10.5px;padding:2px 9px;border-radius:999px;
     background:rgba(0,0,0,.05);color:var(--text-sub);
@@ -1045,6 +1113,7 @@
     .miss-cell .c-val{font-size:16px;}
     .helper-btn{font-size:12px;height:42px;}
     .filter-btn{font-size:13px;padding:0 10px;}
+    .rule-fail-grid{grid-template-columns:repeat(2,1fr);}
   }
 
   .hidden{display:none !important;}
@@ -1163,7 +1232,6 @@
   .miss-cell .c-detail:hover{background:rgba(58,107,255,.16);}
   .miss-cell .c-detail:active{transform:scale(.95);}
 
-  /* 特码格 / 重遗漏格 的详情按钮（紧凑） */
   .smiss-cell .c-detail,
   .repeat-cell .c-detail{
     margin-top:3px;font-size:8.5px;font-weight:600;
@@ -1530,6 +1598,7 @@
       <span class="b-val" id="ruleKillVal">—</span>
       <span class="b-note">基于上期数据计算</span>
     </div>
+    <div class="rule-fail-card" id="ruleFailCard" style="display:none;"></div>
     <div class="rule-years" id="ruleYears"></div>
     <div class="history-body" id="ruleBody">
       <div class="state-box"><div class="spinner"></div><span>加载中…</span></div>
@@ -1612,16 +1681,53 @@
 <div class="modal" id="devModal">
   <div class="modal-card dev-card">
     <div class="dev-avatar-wrap" id="devAvatarWrap">
-      <img class="dev-avatar" id="devAvatar"
-           src="https://q1.qlogo.cn/g?b=qq&nk=3890282057&s=640"
-           alt="寒武纪" referrerpolicy="no-referrer">
-      <div class="dev-avatar-fallback">寒</div>
+      <img class="dev-avatar" id="devAvatar" alt="头像" referrerpolicy="no-referrer">
+      <div class="dev-avatar-fallback" id="devAvatarFallback">寒</div>
     </div>
     <div class="dev-name">寒武纪</div>
     <div class="dev-role">开发者</div>
-    <div class="dev-qq">QQ · 3890282057</div>
+
+    <div class="dev-info-list">
+      <div class="dev-info-item" data-contact="creator">
+        <span class="dev-info-label">创作者</span>
+        <span class="dev-info-val">@xm77GJ</span>
+      </div>
+      <div class="dev-info-item" data-contact="partner">
+        <span class="dev-info-label">合作伙伴</span>
+        <span class="dev-info-val">@KH666888</span>
+      </div>
+      <a class="dev-info-item dev-channel-item" href="https://t.me/XKM70" target="_blank" rel="noopener">
+        <span class="dev-info-label">联系我们</span>
+        <span class="dev-info-val">
+          <svg class="tg-plane" viewBox="0 0 24 24" width="16" height="16" fill="#2AABEE" aria-hidden="true">
+            <path d="M21.9 4.3c.4-.2.8.1.7.6l-3 14.1c-.2.7-.6.9-1.2.6l-3.4-2.5-1.6 1.6c-.2.2-.4.4-.8.4l.3-3.4 6.4-5.8c.3-.2-.1-.4-.4-.2l-7.9 4.9-3.4-1.1c-.7-.2-.7-.7.2-1.1L21.9 4.3z"/>
+          </svg>
+          进入频道
+        </span>
+      </a>
+    </div>
+
     <div class="dev-sig">用代码记录每一次开奖</div>
     <button class="modal-close" id="devClose">关闭</button>
+  </div>
+</div>
+
+<div class="modal" id="contactModal">
+  <div class="modal-card dev-card contact-card">
+    <div class="dev-avatar-wrap" id="contactAvatarWrap">
+      <img class="dev-avatar" id="contactAvatar" alt="头像" referrerpolicy="no-referrer">
+      <div class="dev-avatar-fallback" id="contactAvatarFallback">创</div>
+    </div>
+    <div class="dev-name" id="contactName">创作者</div>
+    <div class="dev-role" id="contactRole">创作者</div>
+    <div class="dev-qq" id="contactHandle">@xm77GJ</div>
+    <a class="contact-open-btn" id="contactOpenBtn" href="https://t.me/xm77GJ" target="_blank" rel="noopener">
+      <svg class="tg-plane" viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true">
+        <path d="M21.9 4.3c.4-.2.8.1.7.6l-3 14.1c-.2.7-.6.9-1.2.6l-3.4-2.5-1.6 1.6c-.2.2-.4.4-.8.4l.3-3.4 6.4-5.8c.3-.2-.1-.4-.4-.2l-7.9 4.9-3.4-1.1c-.7-.2-.7-.7.2-1.1L21.9 4.3z"/>
+      </svg>
+      打开 Telegram
+    </a>
+    <button class="modal-close" id="contactClose">关闭</button>
   </div>
 </div>
 
@@ -1648,12 +1754,11 @@ const FETCH_TIMEOUT  = 6000;
 const HISTORY_YEARS_BACK = 3;
 const HISTORY_CACHE_MAX  = 1000;
 
-const HISTORY_CACHE_KEY = 'liuhe_history_cache_v5';
+const HISTORY_CACHE_KEY = 'liuhe_history_cache_v7';
 const HISTORY_CACHE_TTL = 30 * 60 * 1000;
 
 const DEFAULT_NICK = '开奖用户';
 const DEFAULT_UID  = '8866120';
-const DEV_QQ       = '3890282057';
 
 const WAVE_CLASS = { red: 'red', blue: 'blue', green: 'green' };
 const WAVE_LABEL = { red: '红波', blue: '蓝波', green: '绿波' };
@@ -1700,6 +1805,11 @@ const WAVE_COMBO_ORDER = [
 ];
 const WAVE_COLOR_CHAR = { red:'红', blue:'蓝', green:'绿' };
 
+const CONTACTS = {
+  creator: { name:'创作者',   role:'创作者',   handle:'@xm77GJ',   url:'https://t.me/xm77GJ',   fallback:'创' },
+  partner: { name:'合作伙伴', role:'合作伙伴', handle:'@KH666888', url:'https://t.me/KH666888', fallback:'合' }
+};
+
 function pad2(n) { return String(n).padStart(2, '0'); }
 
 function numToWaveCombo(n) {
@@ -1730,6 +1840,8 @@ const state = {
 
 let allDataPromise = null;
 let currentGeneratedImage = null;
+let tgApp = null;
+let tgUser = null;
 
 /* ================= DOM ================= */
 const panes      = [...document.querySelectorAll('.pane')];
@@ -1791,6 +1903,7 @@ const ruleKillVal    = document.getElementById('ruleKillVal');
 const ruleYears      = document.getElementById('ruleYears');
 const ruleBody       = document.getElementById('ruleBody');
 const ruleClose      = document.getElementById('ruleClose');
+const ruleFailCard   = document.getElementById('ruleFailCard');
 
 const zodiacDetailSheet = document.getElementById('zodiacDetailSheet');
 const zodiacDetailClose = document.getElementById('zodiacDetailClose');
@@ -1818,6 +1931,11 @@ const devModal      = document.getElementById('devModal');
 const devClose      = document.getElementById('devClose');
 const devAvatarWrap = document.getElementById('devAvatarWrap');
 const devAvatar     = document.getElementById('devAvatar');
+
+const contactModal      = document.getElementById('contactModal');
+const contactClose      = document.getElementById('contactClose');
+const contactAvatarWrap = document.getElementById('contactAvatarWrap');
+const contactAvatar     = document.getElementById('contactAvatar');
 
 /* ================= 超时 fetch ================= */
 async function fetchWithTimeout(url, ms = FETCH_TIMEOUT) {
@@ -1865,23 +1983,53 @@ function showToast(msg) {
 /* ================= 开发者名片 ================= */
 function openDevModal() {
   devModal.classList.add('open');
+
+  const fallback = document.getElementById('devAvatarFallback');
+  if (fallback) fallback.textContent = '寒';
+
   if (!devAvatar.dataset.listenerAttached) {
     devAvatar.addEventListener('error', () => devAvatarWrap.classList.add('no-img'));
     devAvatar.addEventListener('load', () => devAvatarWrap.classList.remove('no-img'));
     devAvatar.dataset.listenerAttached = '1';
   }
-  if (devAvatarWrap.classList.contains('no-img')) {
-    devAvatar.src = `https://q1.qlogo.cn/g?b=qq&nk=${DEV_QQ}&s=640&t=${Date.now()}`;
+
+  const u = state.user;
+  const photo = (u && u.photo) ? u.photo : '';
+  if (photo) {
+    devAvatarWrap.classList.remove('no-img');
+    devAvatar.src = photo;
+  } else {
+    devAvatarWrap.classList.add('no-img');
+    devAvatar.removeAttribute('src');
   }
 }
 function closeDevModal() { devModal.classList.remove('open'); }
 devClose.addEventListener('click', closeDevModal);
 devModal.addEventListener('click', e => { if (e.target === devModal) closeDevModal(); });
 
-/* ================= Telegram 用户 ================= */
-const tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-let tgUser = null;
+function openContactModal(kind) {
+  const cfg = CONTACTS[kind];
+  if (!cfg) return;
+  document.getElementById('contactName').textContent = cfg.name;
+  document.getElementById('contactRole').textContent = cfg.role;
+  document.getElementById('contactHandle').textContent = cfg.handle;
+  document.getElementById('contactOpenBtn').href = cfg.url;
+  document.getElementById('contactAvatarFallback').textContent = cfg.fallback;
 
+  const wrap = document.getElementById('contactAvatarWrap');
+  const img  = document.getElementById('contactAvatar');
+  wrap.classList.add('no-img');
+  img.removeAttribute('src');
+
+  contactModal.classList.add('open');
+}
+function closeContactModal() {
+  contactModal.classList.remove('open');
+}
+contactClose.addEventListener('click', closeContactModal);
+contactModal.addEventListener('click', e => { if (e.target === contactModal) closeContactModal(); });
+
+/* ================= Telegram 用户 ================= */
 function escapeHtml(str) {
   return String(str == null ? '' : str)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -2289,7 +2437,8 @@ function computeBacktestFor(typeKey, records) {
     success: 0, fail: 0, total: 0, rate: 0,
     curWin: 0, curLose: 0, maxWin: 0, maxLose: 0,
     recent: [], details: [],
-    currentKillLabel: ''
+    currentKillLabel: '',
+    failCount: 0, curFailGap: 0, maxFailGap: 0, minFailGap: 0, avgFailGap: 0
   }));
 
   const end = records.length - 1;
@@ -2334,7 +2483,8 @@ function computeBacktestFor(typeKey, records) {
         kill: cfg.display(cfg.values[k]),
         actual: cfg.display(cfg.values[actual]),
         ok,
-        year: String(records[i].expect || '').slice(0, 4)
+        year: String(records[i].expect || '').slice(0, 4),
+        failGap: null
       });
 
       if (r.recent.length < 30) r.recent.push(ok);
@@ -2344,6 +2494,29 @@ function computeBacktestFor(typeKey, records) {
     r.curLose = curLoseCount;
     r.total = r.success + r.fail;
     r.rate = r.total > 0 ? Math.round(r.success / r.total * 100) : 0;
+
+    // 错误隔断期统计（details 按新→旧排列）
+    const failIdx = [];
+    for (let k = 0; k < r.details.length; k++) {
+      if (!r.details[k].ok) failIdx.push(k);
+    }
+    for (let j = 0; j < failIdx.length; j++) {
+      const idx = failIdx[j];
+      if (j < failIdx.length - 1) {
+        r.details[idx].failGap = failIdx[j + 1] - idx - 1;
+      } else {
+        r.details[idx].failGap = null;
+      }
+    }
+    const failGaps = [];
+    for (let j = 1; j < failIdx.length; j++) {
+      failGaps.push(failIdx[j] - failIdx[j - 1] - 1);
+    }
+    r.failCount = failIdx.length;
+    r.curFailGap = failIdx.length ? failIdx[0] : r.details.length;
+    r.maxFailGap = failGaps.length ? Math.max(...failGaps) : 0;
+    r.minFailGap = failGaps.length ? Math.min(...failGaps) : 0;
+    r.avgFailGap = failGaps.length ? Math.round(failGaps.reduce((a, b) => a + b, 0) / failGaps.length) : 0;
   });
 
   return { typeKey, results, tested: end };
@@ -2383,6 +2556,7 @@ function renderKillSummary() {
     const cur = r.curWin > 0 ? `<span class="bt-cur win">连中${r.curWin}</span>` :
                 r.curLose > 0 ? `<span class="bt-cur lose">连挂${r.curLose}</span>` : '';
     const kill = r.currentKillLabel ? `<span class="bt-kill"><span class="arrow">杀</span>${escapeHtml(r.currentKillLabel)}</span>` : '';
+    const failTag = r.failCount ? `<span class="bt-failgap">错误隔断 最大${r.maxFailGap}</span>` : '';
     return `<div class="bt-item" data-rule="${r.id}">
       <div class="bt-row1">
         <span class="bt-name">${escapeHtml(r.name)}</span>
@@ -2390,7 +2564,10 @@ function renderKillSummary() {
         ${cur}
         <span class="bt-rate ${rateCls(r.rate)}">${r.rate}%</span>
       </div>
-      <div class="bt-row2"><div class="bt-dots">${dots}</div></div>
+      <div class="bt-row2">
+        ${failTag}
+        <div class="bt-dots">${dots}</div>
+      </div>
     </div>`;
   }).join('') + '</div>';
 }
@@ -2409,11 +2586,14 @@ function renderBacktestSheet() {
   const sorted = [...bt.results].sort((a, b) => b.rate - a.rate);
   backtestSub.textContent = `共 ${bt.tested} 期 · ${sorted.length} 条规则`;
   backtestBody.innerHTML = `<div class="bt-full-list">
-    <div class="bt-full-note">按胜率从高到低排序，点击任意规则可查看逐期明细。</div>
+    <div class="bt-full-note">按胜率从高到低排序，点击任意规则可查看逐期明细与错误隔断期。</div>
     ${sorted.map(r => {
       const dots = r.recent.slice(0, 30).map(ok => `<span class="bt-full-dot ${ok ? 'ok' : 'fail'}">${ok ? '✓' : '×'}</span>`).join('');
       const cur = r.curWin > 0 ? `<span class="streak-item win">当前连中 ${r.curWin}</span>` :
                   r.curLose > 0 ? `<span class="streak-item lose">当前连挂 ${r.curLose}</span>` : '';
+      const failTag = r.failCount
+        ? `<span class="bt-failgap">错误隔断 最大${r.maxFailGap} / 当前${r.curFailGap}</span>`
+        : '';
       return `<div class="bt-full-item" data-rule="${r.id}">
         <div class="bt-full-head">
           <span class="bt-full-name">${escapeHtml(r.name)}</span>
@@ -2425,6 +2605,7 @@ function renderBacktestSheet() {
           ${cur}
           <span class="streak-item">最大连中 ${r.maxWin}</span>
           <span class="streak-item lose">最大连挂 ${r.maxLose}</span>
+          ${failTag}
         </div>
         <div class="bt-full-dots">${dots}</div>
       </div>`;
@@ -2462,6 +2643,24 @@ function renderRuleSheet() {
 
   ruleKillVal.textContent = r.currentKillLabel || '—';
 
+  // 错误隔断期卡片
+  if (ruleFailCard) {
+    if (!r.failCount) {
+      ruleFailCard.style.display = 'none';
+    } else {
+      ruleFailCard.style.display = 'block';
+      ruleFailCard.innerHTML = `
+        <div class="rule-fail-title">错误隔断期（每次杀错之间的间隔期数）</div>
+        <div class="rule-fail-grid">
+          <div>当前隔断<b>${r.curFailGap}</b></div>
+          <div>最大隔断<b>${r.maxFailGap}</b></div>
+          <div>最小隔断<b>${r.minFailGap}</b></div>
+          <div>平均隔断<b>${r.avgFailGap}</b></div>
+        </div>
+      `;
+    }
+  }
+
   const years = [...new Set(r.details.map(d => d.year))].filter(Boolean).sort().reverse();
   if (state.currentRuleYear !== 'all' && !years.includes(state.currentRuleYear)) state.currentRuleYear = 'all';
   ruleYears.innerHTML = `<button class="rule-year ${state.currentRuleYear === 'all' ? 'active' : ''}" data-year="all">全部</button>` +
@@ -2472,16 +2671,23 @@ function renderRuleSheet() {
     ruleBody.innerHTML = '<div class="ms-empty">暂无数据</div>';
     return;
   }
-  ruleBody.innerHTML = list.map(d => `
-    <div class="rule-detail-item">
+  ruleBody.innerHTML = list.map(d => {
+    let failTag = '';
+    if (!d.ok) {
+      failTag = d.failGap != null
+        ? `<span class="d-failgap">隔 ${d.failGap} 期</span>`
+        : '<span class="d-failgap">最早</span>';
+    }
+    return `<div class="rule-detail-item">
       <span class="d-issue">${escapeHtml(d.expect)}</span>
       <span class="d-time">${escapeHtml(d.time)}</span>
       <span class="d-kill">杀 ${escapeHtml(d.kill)}</span>
       <span class="d-arrow">→</span>
       <span class="d-actual">开 ${escapeHtml(d.actual)}</span>
+      ${failTag}
       <span class="d-result ${d.ok ? 'ok' : 'fail'}">${d.ok ? '✓' : '×'}</span>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 /* ================= 特码提取 ================= */
@@ -2738,43 +2944,35 @@ function renderMissSheet() {
 const MISS_DETAIL_TYPES = {
   zodiac: {
     label: z => (ZODIAC_SIMP[z] || z) + ' · 遗漏详情',
-    match: (r, key) => specialZodiacOf(r) === key,
-    recordLabel: r => specialZodiacOf(r) ? (ZODIAC_SIMP[specialZodiacOf(r)] || specialZodiacOf(r)) : ''
+    match: (r, key) => specialZodiacOf(r) === key
   },
   wave: {
     label: w => (WAVE_CN[w] || w) + ' · 遗漏详情',
-    match: (r, key) => specialWaveOf(r) === key,
-    recordLabel: r => { const w = specialWaveOf(r); return w ? WAVE_CN[w] : ''; }
+    match: (r, key) => specialWaveOf(r) === key
   },
   head: {
     label: h => h + '头 · 遗漏详情',
-    match: (r, key) => specialHeadOf(r) === Number(key),
-    recordLabel: r => { const h = specialHeadOf(r); return h == null ? '' : h + '头'; }
+    match: (r, key) => specialHeadOf(r) === Number(key)
   },
   tail: {
     label: t => t + '尾 · 遗漏详情',
-    match: (r, key) => specialTailOf(r) === Number(key),
-    recordLabel: r => { const t = specialTailOf(r); return t == null ? '' : t + '尾'; }
+    match: (r, key) => specialTailOf(r) === Number(key)
   },
   special: {
     label: n => '特码 ' + pad2(n) + ' · 遗漏详情',
-    match: (r, key) => specialNumberCode(r) === Number(key),
-    recordLabel: r => { const n = specialNumberCode(r); return n == null ? '' : pad2(n); }
+    match: (r, key) => specialNumberCode(r) === Number(key)
   },
   repeat_zodiac: {
     label: z => '重肖 ' + (ZODIAC_SIMP[z] || z) + ' · 遗漏详情',
-    match: (r, key, prev) => prev && specialZodiacOf(r) === key && specialZodiacOf(prev) === key,
-    recordLabel: r => specialZodiacOf(r) ? (ZODIAC_SIMP[specialZodiacOf(r)] || specialZodiacOf(r)) : ''
+    match: (r, key, prev) => prev && specialZodiacOf(r) === key && specialZodiacOf(prev) === key
   },
   repeat_tail: {
     label: t => '重尾 ' + t + '尾 · 遗漏详情',
-    match: (r, key, prev) => prev && specialTailOf(r) === Number(key) && specialTailOf(prev) === Number(key),
-    recordLabel: r => { const t = specialTailOf(r); return t == null ? '' : t + '尾'; }
+    match: (r, key, prev) => prev && specialTailOf(r) === Number(key) && specialTailOf(prev) === Number(key)
   },
   repeat_wave: {
     label: w => '重波 ' + (WAVE_CN[w] || w) + ' · 遗漏详情',
-    match: (r, key, prev) => prev && specialWaveOf(r) === key && specialWaveOf(prev) === key,
-    recordLabel: r => { const w = specialWaveOf(r); return w ? WAVE_CN[w] : ''; }
+    match: (r, key, prev) => prev && specialWaveOf(r) === key && specialWaveOf(prev) === key
   }
 };
 
@@ -2795,7 +2993,6 @@ function renderMissDetail() {
   document.getElementById('zodiacDetailTitle').textContent = cfg.label(md.key);
   document.getElementById('zodiacDetailSub').textContent = `共 ${total} 期`;
 
-  // 命中位置
   const hits = [];
   for (let i = 0; i < total; i++) {
     const prev = records[i + 1] || null;
@@ -2803,17 +3000,13 @@ function renderMissDetail() {
       hits.push({
         idx: i,
         expect: records[i].expect || '',
-        time: (records[i].openTime || '').slice(5, 16),
-        recLabel: cfg.recordLabel ? cfg.recordLabel(records[i]) : ''
+        time: (records[i].openTime || '').slice(5, 16)
       });
     }
   }
 
   const curMiss = hits.length ? hits[0].idx : total;
 
-  // 每次开出后的遗漏：
-  // 最新那次 = 当前遗漏（进行中）
-  // 其余 = 这次开出后到下一次开出前隔了多少期
   const items = hits.map((o, j) => {
     if (j === 0) {
       return { ...o, gap: curMiss, ongoing: true };
@@ -3299,6 +3492,14 @@ function bindEvents() {
     });
   });
 
+  // 关于我们里的名片点击
+  document.querySelectorAll('#devModal [data-contact]').forEach(el => {
+    el.addEventListener('click', () => {
+      closeDevModal();
+      openContactModal(el.dataset.contact);
+    });
+  });
+
   helperClose.addEventListener('click', () => helperSheet.classList.remove('open'));
   helperSheet.addEventListener('click', e => { if (e.target === helperSheet) helperSheet.classList.remove('open'); });
   helperGroupsEl.addEventListener('click', e => {
@@ -3409,6 +3610,7 @@ async function loadHistoryYear() {
 
 /* ================= 启动 ================= */
 function initApp() {
+  tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
   if (tgApp) {
     try { tgApp.ready(); tgApp.expand(); } catch (e) {}
   }
