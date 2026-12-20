@@ -541,7 +541,6 @@
   .dev-sig::before{content:"“";font-size:20px;color:rgba(100,130,240,.4);margin-right:2px;vertical-align:-4px;font-weight:800;}
   .dev-sig::after{content:"”";font-size:20px;color:rgba(100,130,240,.4);margin-left:2px;vertical-align:-4px;font-weight:800;}
 
-  /* 开发者信息列表 */
   .dev-info-list{
     position:relative;z-index:1;
     display:flex;flex-direction:column;gap:8px;
@@ -562,7 +561,6 @@
   .dev-channel-item .dev-info-val{color:#2AABEE;}
   .tg-plane{flex:0 0 auto;display:block;}
 
-  /* 名片弹窗 */
   .contact-card .dev-role::before{background:#2AABEE;box-shadow:0 0 6px rgba(42,171,238,.6);}
   .contact-open-btn{
     position:relative;z-index:1;
@@ -579,7 +577,6 @@
   .contact-open-btn:hover{filter:brightness(1.05);}
   .contact-open-btn .tg-plane{width:16px;height:16px;}
 
-  /* 错误隔断 */
   .rule-fail-card{
     margin:10px 16px 0;
     padding:10px 14px;border-radius:14px;
@@ -1806,8 +1803,22 @@ const WAVE_COMBO_ORDER = [
 const WAVE_COLOR_CHAR = { red:'红', blue:'蓝', green:'绿' };
 
 const CONTACTS = {
-  creator: { name:'创作者',   role:'创作者',   handle:'@xm77GJ',   url:'https://t.me/xm77GJ',   fallback:'创' },
-  partner: { name:'合作伙伴', role:'合作伙伴', handle:'@KH666888', url:'https://t.me/KH666888', fallback:'合' }
+  creator: {
+    name: '创作者',
+    role: '创作者',
+    handle: '@xm77GJ',
+    url: 'https://t.me/xm77GJ',
+    fallback: '创',
+    avatar: 'https://t.me/i/userpic/320/xm77GJ.jpg'
+  },
+  partner: {
+    name: '合作伙伴',
+    role: '合作伙伴',
+    handle: '@KH666888',
+    url: 'https://t.me/KH666888',
+    fallback: '合',
+    avatar: 'https://t.me/i/userpic/320/KH666888.jpg'
+  }
 };
 
 function pad2(n) { return String(n).padStart(2, '0'); }
@@ -2010,6 +2021,7 @@ devModal.addEventListener('click', e => { if (e.target === devModal) closeDevMod
 function openContactModal(kind) {
   const cfg = CONTACTS[kind];
   if (!cfg) return;
+
   document.getElementById('contactName').textContent = cfg.name;
   document.getElementById('contactRole').textContent = cfg.role;
   document.getElementById('contactHandle').textContent = cfg.handle;
@@ -2018,8 +2030,17 @@ function openContactModal(kind) {
 
   const wrap = document.getElementById('contactAvatarWrap');
   const img  = document.getElementById('contactAvatar');
-  wrap.classList.add('no-img');
-  img.removeAttribute('src');
+
+  img.onerror = () => wrap.classList.add('no-img');
+  img.onload  = () => wrap.classList.remove('no-img');
+
+  if (cfg.avatar) {
+    wrap.classList.remove('no-img');
+    img.src = cfg.avatar + '?t=' + Date.now();
+  } else {
+    wrap.classList.add('no-img');
+    img.removeAttribute('src');
+  }
 
   contactModal.classList.add('open');
 }
@@ -2643,7 +2664,6 @@ function renderRuleSheet() {
 
   ruleKillVal.textContent = r.currentKillLabel || '—';
 
-  // 错误隔断期卡片
   if (ruleFailCard) {
     if (!r.failCount) {
       ruleFailCard.style.display = 'none';
@@ -3492,7 +3512,6 @@ function bindEvents() {
     });
   });
 
-  // 关于我们里的名片点击
   document.querySelectorAll('#devModal [data-contact]').forEach(el => {
     el.addEventListener('click', () => {
       closeDevModal();
