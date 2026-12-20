@@ -584,9 +584,21 @@
     border:1px solid rgba(58,107,255,.22);
     flex-shrink:0;
   }
+  .rule-fail-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;
+  }
   .rule-fail-title{
     font-size:11px;font-weight:700;color:#3a5b9a;letter-spacing:.5px;margin-bottom:6px;
   }
+  .rule-fail-head .rule-fail-title{margin-bottom:0;}
+  .rule-fail-toggle{
+    border:1px solid rgba(58,107,255,.25);
+    background:rgba(58,107,255,.08);
+    color:#2447c0;font-size:10.5px;font-weight:700;
+    padding:3px 9px;border-radius:999px;
+    cursor:pointer;font-family:inherit;white-space:nowrap;
+  }
+  .rule-fail-toggle:active{transform:scale(.96);}
   .rule-fail-grid{
     display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
   }
@@ -596,6 +608,26 @@
     line-height:1.3;
   }
   .rule-fail-grid b{display:block;font-size:14px;color:#2447c0;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;}
+  .rule-fail-history{
+    margin-top:8px;
+    max-height:190px;overflow-y:auto;
+    border-top:1px dashed rgba(58,107,255,.18);
+    padding-top:6px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rule-fail-history::-webkit-scrollbar{width:3px;}
+  .rule-fail-history::-webkit-scrollbar-thumb{background:rgba(58,107,255,.25);border-radius:3px;}
+  .fail-hist-item{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:6px 4px;border-bottom:1px solid rgba(0,0,0,.04);
+    font-size:11px;color:var(--text-sub);
+  }
+  .fail-hist-item:last-child{border-bottom:none;}
+  .fail-hist-item .fh-issue{font-weight:700;color:var(--text-main);font-variant-numeric:tabular-nums;}
+  .fail-hist-item .fh-time{color:var(--text-weak);font-size:10px;font-variant-numeric:tabular-nums;}
+  .fail-hist-item .fh-kill{background:rgba(255,107,107,.12);color:#b04a2a;padding:1px 6px;border-radius:5px;font-weight:600;}
+  .fail-hist-item .fh-actual{background:rgba(58,107,255,.12);color:#2447c0;padding:1px 6px;border-radius:5px;font-weight:600;}
+  .fail-hist-item .fh-gap{margin-left:auto;font-weight:700;color:#2447c0;background:rgba(58,107,255,.1);padding:1px 7px;border-radius:999px;font-size:10px;white-space:nowrap;}
   .d-failgap{
     font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:999px;
     background:rgba(58,107,255,.12);color:#2447c0;white-space:nowrap;
@@ -1751,7 +1783,7 @@ const FETCH_TIMEOUT  = 6000;
 const HISTORY_YEARS_BACK = 3;
 const HISTORY_CACHE_MAX  = 1000;
 
-const HISTORY_CACHE_KEY = 'liuhe_history_cache_v7';
+const HISTORY_CACHE_KEY = 'liuhe_history_cache_v8';
 const HISTORY_CACHE_TTL = 30 * 60 * 1000;
 
 const DEFAULT_NICK = '开奖用户';
@@ -1845,6 +1877,7 @@ const state = {
   currentRuleType: 'zodiac',
   currentRuleId: null,
   currentRuleYear: 'all',
+  showFailHistory: true,
   missDetail: null,
   helper: { selected: new Set() }
 };
@@ -2004,11 +2037,11 @@ function openDevModal() {
     devAvatar.dataset.listenerAttached = '1';
   }
 
-  const u = state.user;
-  const photo = (u && u.photo) ? u.photo : '';
-  if (photo) {
+  // 寒武纪头像改为获取创作者 @xm77GJ 的头像
+  const avatarUrl = CONTACTS.creator.avatar;
+  if (avatarUrl) {
     devAvatarWrap.classList.remove('no-img');
-    devAvatar.src = photo;
+    devAvatar.src = avatarUrl + '?t=' + Date.now();
   } else {
     devAvatarWrap.classList.add('no-img');
     devAvatar.removeAttribute('src');
@@ -2607,7 +2640,7 @@ function renderBacktestSheet() {
   const sorted = [...bt.results].sort((a, b) => b.rate - a.rate);
   backtestSub.textContent = `共 ${bt.tested} 期 · ${sorted.length} 条规则`;
   backtestBody.innerHTML = `<div class="bt-full-list">
-    <div class="bt-full-note">按胜率从高到低排序，点击任意规则可查看逐期明细与错误隔断期。</div>
+    <div class="bt-full-note">按胜率从高到低排序，点击任意规则可查看逐期明细与错误隔断期历史。</div>
     ${sorted.map(r => {
       const dots = r.recent.slice(0, 30).map(ok => `<span class="bt-full-dot ${ok ? 'ok' : 'fail'}">${ok ? '✓' : '×'}</span>`).join('');
       const cur = r.curWin > 0 ? `<span class="streak-item win">当前连中 ${r.curWin}</span>` :
@@ -2639,6 +2672,7 @@ function openRuleSheet(typeKey, ruleId) {
   state.currentRuleType = typeKey;
   state.currentRuleId = ruleId;
   state.currentRuleYear = 'all';
+  state.showFailHistory = true;
   ruleSheet.classList.add('open');
   renderRuleSheet();
 }
@@ -2669,13 +2703,33 @@ function renderRuleSheet() {
       ruleFailCard.style.display = 'none';
     } else {
       ruleFailCard.style.display = 'block';
+      const failList = r.details.filter(d => !d.ok);
+      const histOpen = state.showFailHistory !== false;
+      const histHTML = failList.length
+        ? failList.map(d => `
+            <div class="fail-hist-item">
+              <span class="fh-issue">${escapeHtml(d.expect)}</span>
+              <span class="fh-time">${escapeHtml(d.time)}</span>
+              <span class="fh-kill">杀 ${escapeHtml(d.kill)}</span>
+              <span class="fh-actual">开 ${escapeHtml(d.actual)}</span>
+              <span class="fh-gap">${d.failGap != null ? '隔 ' + d.failGap + ' 期' : '最早一次'}</span>
+            </div>
+          `).join('')
+        : '<div class="ms-empty">暂无错误隔断记录</div>';
+
       ruleFailCard.innerHTML = `
-        <div class="rule-fail-title">错误隔断期（每次杀错之间的间隔期数）</div>
+        <div class="rule-fail-head">
+          <div class="rule-fail-title">错误隔断期（每次杀错之间的间隔期数）</div>
+          <button class="rule-fail-toggle" id="ruleFailToggle">${histOpen ? '收起历史 ▴' : '查看历史 ▾'}</button>
+        </div>
         <div class="rule-fail-grid">
           <div>当前隔断<b>${r.curFailGap}</b></div>
           <div>最大隔断<b>${r.maxFailGap}</b></div>
           <div>最小隔断<b>${r.minFailGap}</b></div>
           <div>平均隔断<b>${r.avgFailGap}</b></div>
+        </div>
+        <div class="rule-fail-history" id="ruleFailHistory" style="display:${histOpen ? 'block' : 'none'}">
+          ${histHTML}
         </div>
       `;
     }
@@ -3462,6 +3516,14 @@ function bindEvents() {
     if (!btn) return;
     state.currentRuleYear = btn.dataset.year;
     renderRuleSheet();
+  });
+  ruleFailCard.addEventListener('click', e => {
+    const btn = e.target.closest('#ruleFailToggle');
+    if (!btn) return;
+    state.showFailHistory = !(state.showFailHistory !== false);
+    const hist = document.getElementById('ruleFailHistory');
+    if (hist) hist.style.display = state.showFailHistory ? 'block' : 'none';
+    btn.textContent = state.showFailHistory ? '收起历史 ▴' : '查看历史 ▾';
   });
 
   missTabs.addEventListener('click', e => {
